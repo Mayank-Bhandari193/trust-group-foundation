@@ -23,15 +23,13 @@ export default function ContactPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Interactive Enquiry & Career Form */}
           <div id="enquiries" className="lg:col-span-7 scroll-mt-28">
             <div id="career" className="scroll-mt-28" />
             <ContactForm />
           </div>
 
-          {/* Office Address, Map Slot & Social Media Handles */}
           <aside id="location" className="lg:col-span-5 space-y-6 scroll-mt-28">
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
                 <MapPinIcon className="h-4 w-4" />
                 <span>Registered Office</span>
@@ -64,18 +62,31 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
-              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
-                Location Map
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                  Location Map — BKC, Mumbai
+                </span>
+                <a
+                  href="https://www.openstreetmap.org/?mlat=19.0653&mlon=72.8682#map=15/19.0653/72.8682"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                >
+                  Open Full Map →
+                </a>
               </div>
-              <div className="mt-3 flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-brand-primary/30 bg-surface-muted p-4 text-center text-xs text-[#526063]">
-                Interactive Map Embed Slot (Google Maps / OpenStreetMap)
-                <br />
-                {SITE_CONFIG.address.city}, {SITE_CONFIG.address.state}
+              <div className="mt-3 overflow-hidden rounded-xl border border-border-subtle">
+                <iframe
+                  title="Trust Group Foundation Office Map — Bandra Kurla Complex, Mumbai"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=72.8550%2C19.0580%2C72.8800%2C19.0730&layer=mapnik&marker=19.0653%2C72.8682"
+                  className="h-56 w-full border-0"
+                  loading="lazy"
+                />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
               <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
                 Official Social Media Handles
               </div>

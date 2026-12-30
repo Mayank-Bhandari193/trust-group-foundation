@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
@@ -11,6 +12,11 @@ export const metadata = buildPageMetadata({
     "Explore upcoming Trust Group Foundation community programmes, workshops, roundtables, and past event highlights.",
   path: "/events",
 });
+
+const PAST_EVENT_IMAGES: Record<string, string> = {
+  "evt-4": "/images/hero-community.jpg",
+  "evt-5": "/images/education-stem.jpg",
+};
 
 export default function EventsPage() {
   const upcoming = EVENTS.filter((e) => e.status === "upcoming");
@@ -30,7 +36,6 @@ export default function EventsPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
-        {/* Upcoming Events */}
         <section id="upcoming" className="scroll-mt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">Schedule</p>
           <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
@@ -38,7 +43,10 @@ export default function EventsPage() {
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {upcoming.map((evt) => (
-              <article key={evt.id} className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6">
+              <article
+                key={evt.id}
+                className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
                 <div>
                   <span className="inline-block rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
                     {evt.category}
@@ -70,7 +78,6 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* Event Highlights & Photo Gallery */}
         <section id="highlights" className="scroll-mt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">Archive</p>
           <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
@@ -78,17 +85,31 @@ export default function EventsPage() {
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {past.map((evt) => (
-              <article key={evt.id} className="rounded-2xl border border-border-subtle bg-surface p-6">
-                <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-brand-primary/25 bg-surface-muted text-xs text-[#526063]">
-                  CMS Event Photo Highlight • {evt.title}
+              <article
+                key={evt.id}
+                className="overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm"
+              >
+                <div className="relative aspect-video bg-surface-muted">
+                  <Image
+                    src={PAST_EVENT_IMAGES[evt.id] || "/images/hero-community.jpg"}
+                    alt={evt.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-brand-primary/90 px-3 py-1 text-[11px] font-semibold text-white">
+                    Event Highlights
+                  </span>
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#526063]">
-                  <span className="font-semibold text-brand-accent">{evt.date}</span>
-                  <span>•</span>
-                  <span>{evt.location}</span>
+                <div className="p-6">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#526063]">
+                    <span className="font-semibold text-brand-accent">{evt.date}</span>
+                    <span>•</span>
+                    <span>{evt.location}</span>
+                  </div>
+                  <h3 className="mt-2 font-editorial text-xl font-semibold text-brand-primary">{evt.title}</h3>
+                  <p className="mt-2 text-sm text-[#394649]">{evt.summary}</p>
                 </div>
-                <h3 className="mt-2 font-editorial text-xl font-semibold text-brand-primary">{evt.title}</h3>
-                <p className="mt-2 text-sm text-[#394649]">{evt.summary}</p>
               </article>
             ))}
           </div>

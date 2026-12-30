@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   tagline: "Empowering Communities Through Inclusion, Education & Sustainable Impact",
   description:
     "Trust Group Foundation is an independent social development and CSR organisation dedicated to women empowerment, financial literacy, education, healthcare awareness, rural resilience, and cultural preservation across India.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trustgroupfoundation.org",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trust-group-foundation.vercel.app",
   email: "contact@trustgroupfoundation.org",
   careersEmail: "careers@trustgroupfoundation.org",
   phone: "+91 22 4000 0000",
@@ -108,6 +108,8 @@ export interface Initiative {
   title: string;
   shortTitle: string;
   category: string;
+  image: string;
+  imageAlt: string;
   summary: string;
   socialIssue: string;
   objectives: string[];
@@ -129,6 +131,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Women Empowerment",
     shortTitle: "Women Empowerment",
     category: "Livelihoods & Leadership",
+    image: "/images/women-empowerment.jpg",
+    imageAlt: "Women Self-Help Group artisans collaborating over handloom textiles and enterprise ledgers",
     summary:
       "Equipping women with vocational skills, Self-Help Group (SHG) leadership training, and market linkages for sustained economic independence.",
     socialIssue:
@@ -176,6 +180,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Financial Inclusion & Financial Literacy",
     shortTitle: "Financial Inclusion",
     category: "Economic Resilience",
+    image: "/images/hero-community.jpg",
+    imageAlt: "Community financial educators conducting a household budgeting workshop in a village courtyard",
     summary:
       "Demystifying banking, budgeting, insurance, and fraud protection so underserved households can participate safely in the formal economy.",
     socialIssue:
@@ -216,6 +222,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Investment Awareness",
     shortTitle: "Investment Awareness",
     category: "Citizen Education",
+    image: "/images/hero-community.jpg",
+    imageAlt: "Community educators reviewing goal-based financial planning notebooks together",
     summary:
       "Building unbiased, long-term financial planning and scam-awareness habits among students, young professionals, and families.",
     socialIssue:
@@ -256,6 +264,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Education & Learning",
     shortTitle: "Education & Learning",
     category: "Foundational Learning",
+    image: "/images/education-stem.jpg",
+    imageAlt: "Rural school students learning with hands-on STEM kits and reading library books with their teacher",
     summary:
       "Strengthening foundational literacy, STEM curiosity, and digital classrooms for children in underserved public and community schools.",
     socialIssue:
@@ -296,6 +306,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Healthcare & Health Services Awareness",
     shortTitle: "Healthcare Awareness",
     category: "Preventive Health",
+    image: "/images/hero-community.jpg",
+    imageAlt: "Community health workers and local women leaders planning preventive health outreach",
     summary:
       "Promoting preventive health screenings, maternal nutrition, menstrual hygiene, and linkage to public healthcare entitlements.",
     socialIssue:
@@ -336,6 +348,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Rural & Community Development",
     shortTitle: "Rural Development",
     category: "Water & Resilience",
+    image: "/images/rural-watershed.jpg",
+    imageAlt: "Restored village stone check-dam and solar-powered community drinking water kiosk",
     summary:
       "Supporting village water conservation, clean energy access, and climate-resilient community infrastructure.",
     socialIssue:
@@ -376,6 +390,8 @@ export const INITIATIVES: Initiative[] = [
     title: "Cultural Preservation & Other Initiatives",
     shortTitle: "Cultural Preservation",
     category: "Heritage & Arts",
+    image: "/images/women-empowerment.jpg",
+    imageAlt: "Traditional Indian textile craftspeople preserving handloom heritage and regional skills",
     summary:
       "Documenting endangered folk arts, supporting traditional artisans, and nurturing intergenerational cultural knowledge.",
     socialIssue:

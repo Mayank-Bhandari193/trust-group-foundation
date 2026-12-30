@@ -1,12 +1,13 @@
 import { PageHeader } from "@/components/PageHeader";
-import { IMPACT_DIMENSIONS, IMPACT_METRICS, INSIGHTS, STORIES } from "@/data/foundation";
+import { ImpactDashboard } from "@/components/ImpactDashboard";
+import { IMPACT_DIMENSIONS, INSIGHTS, STORIES } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
 import { CheckCircleIcon, FileTextIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
   title: "Our Impact",
   description:
-    "View Trust Group Foundation's impact dashboard, social impact metrics, stakeholder engagement, stories of change, beneficiary stories, and annual impact reports.",
+    "View Trust Group Foundation's interactive impact dashboard, social impact metrics, stakeholder engagement, stories of change, beneficiary stories, and annual impact reports.",
   path: "/impact",
 });
 
@@ -25,28 +26,21 @@ export default function ImpactPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
-        {/* Impact at a Glance */}
-        <section id="at-a-glance" className="scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-            I. Impact at a Glance
-          </p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
-            Key Beneficiary Figures
-          </h2>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {IMPACT_METRICS.map((metric) => (
-              <div key={metric.label} className="rounded-2xl border border-border-subtle bg-surface p-6">
-                <div className="font-editorial text-4xl font-semibold text-brand-primary">{metric.value}</div>
-                <div className="mt-1 text-sm font-semibold text-brand-accent">{metric.label}</div>
-                <p className="mt-2 text-xs leading-relaxed text-[#526063]">{metric.context}</p>
-              </div>
-            ))}
+        <section id="at-a-glance" className="scroll-mt-28 space-y-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
+              I. Impact at a Glance
+            </p>
+            <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
+              Interactive Impact Dashboard
+            </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <ImpactDashboard />
+
+          <div className="grid gap-6 md:grid-cols-2">
             {IMPACT_DIMENSIONS.map((dim) => (
-              <article key={dim.title} className="rounded-2xl border border-border-subtle bg-surface p-7">
+              <article key={dim.title} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
                 <h3 className="font-editorial text-xl font-semibold text-brand-primary">{dim.title}</h3>
                 <p className="mt-2 text-sm text-[#526063]">{dim.summary}</p>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#394649]">
@@ -62,7 +56,6 @@ export default function ImpactPage() {
           </div>
         </section>
 
-        {/* Stories of Change */}
         <section id="stories-of-change" className="scroll-mt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
             II. Stories of Change
@@ -72,7 +65,7 @@ export default function ImpactPage() {
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {storiesOfChange.map((story) => (
-              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7">
+              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
                 <span className="inline-block rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
                   {story.initiative}
                 </span>
@@ -89,7 +82,6 @@ export default function ImpactPage() {
           </div>
         </section>
 
-        {/* Beneficiary Stories */}
         <section id="beneficiary-stories" className="scroll-mt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
             III. Beneficiary Stories
@@ -99,7 +91,7 @@ export default function ImpactPage() {
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {beneficiaryStories.map((story) => (
-              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7">
+              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
                 <span className="inline-block rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
                   {story.initiative}
                 </span>
@@ -116,7 +108,6 @@ export default function ImpactPage() {
           </div>
         </section>
 
-        {/* Annual Impact Reports */}
         <section id="reports" className="rounded-2xl border border-border-subtle bg-surface-muted/70 p-8 scroll-mt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
             IV. Annual Impact Reports

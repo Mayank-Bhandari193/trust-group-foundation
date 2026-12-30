@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INITIATIVES } from "@/data/foundation";
 import { buildFaqSchema, buildInitiativeArticleSchema, buildPageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { CheckCircleIcon, FileTextIcon, MapPinIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -50,19 +52,17 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
         ]}
       />
 
-      {/* Content Architecture aligned with Section 2C of scope */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Main Content */}
           <div className="lg:col-span-8 space-y-10">
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7">
+            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
               <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
                 1. The Social Issue Being Addressed
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#394649]">{initiative.socialIssue}</p>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7">
+            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
               <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
                 2. Foundation&apos;s Objectives
               </h2>
@@ -76,7 +76,7 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7">
+            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
               <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
                 3. Programme Details &amp; Execution Model
               </h2>
@@ -87,7 +87,7 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7">
+            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
               <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
                 4. Beneficiaries &amp; Measurable Outcomes
               </h2>
@@ -119,25 +119,34 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </ul>
             </section>
 
-            {/* Initiative FAQs for GEO */}
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7">
-              <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
+            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
+              <h2 className="mb-4 font-editorial text-2xl font-semibold text-brand-primary">
                 Programme FAQs
               </h2>
-              <dl className="mt-4 space-y-4">
-                {initiative.faqs.map((faq) => (
-                  <div key={faq.question} className="rounded-xl bg-background p-4 border border-border-subtle">
-                    <dt className="font-semibold text-sm text-brand-primary">{faq.question}</dt>
-                    <dd className="mt-1.5 text-sm text-[#526063]">{faq.answer}</dd>
-                  </div>
-                ))}
-              </dl>
+              <FaqAccordion faqs={initiative.faqs} />
             </section>
           </div>
 
-          {/* Right Sidebar: Geography, Media Placeholder & Related Publications */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm">
+              <div className="relative aspect-[16/10] bg-surface-muted">
+                <Image
+                  src={initiative.image}
+                  alt={initiative.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
+              </div>
+              <div className="p-4">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
+                  Field Documentation
+                </div>
+                <p className="mt-1 text-xs text-[#526063]">{initiative.mediaCaption}</p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
                 <MapPinIcon className="h-4 w-4" />
                 <span>Geographical Coverage</span>
@@ -151,18 +160,7 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
-              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
-                Supporting Field Media
-              </div>
-              <div className="mt-3 flex aspect-video items-center justify-center rounded-xl border border-dashed border-brand-primary/30 bg-surface-muted p-4 text-center text-xs text-[#526063]">
-                CMS Field Photo / Video Slot
-                <br />
-                {initiative.mediaCaption}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
                 <FileTextIcon className="h-4 w-4" />
                 <span>Related Publications</span>
@@ -179,7 +177,7 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-brand-primary p-6 text-white">
+            <div className="rounded-2xl bg-brand-primary p-6 text-white shadow-md">
               <h3 className="font-editorial text-xl font-semibold">Partner on this Initiative</h3>
               <p className="mt-2 text-sm text-white/80">
                 Schools, gram panchayats, and registered NGOs can request programme collaboration.
