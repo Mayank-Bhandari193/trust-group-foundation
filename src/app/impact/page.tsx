@@ -1,6 +1,7 @@
-import { PageHeader } from "@/components/PageHeader";
+import Link from "next/link";
 import { ImpactDashboard } from "@/components/ImpactDashboard";
-import { IMPACT_DIMENSIONS, INSIGHTS, STORIES } from "@/data/foundation";
+import { StoriesExplorer } from "@/components/StoriesExplorer";
+import { IMPACT_DIMENSIONS, INSIGHTS } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
 import { CheckCircleIcon, FileTextIcon } from "@/components/Icons";
 
@@ -12,36 +13,51 @@ export const metadata = buildPageMetadata({
 });
 
 export default function ImpactPage() {
-  const storiesOfChange = STORIES.filter((s) => s.type === "story-of-change");
-  const beneficiaryStories = STORIES.filter((s) => s.type === "beneficiary");
   const reports = INSIGHTS.filter((i) => i.kind === "publication" || i.kind === "policy");
 
   return (
     <>
-      <PageHeader
-        eyebrow="Section 04 • Our Impact"
-        title="Measurable Outcomes & Community Voices"
-        description="Transparent reporting across social impact, institutional visibility, stakeholder partnerships, and lives transformed."
-        breadcrumbs={[{ label: "Our Impact" }]}
-      />
+      {/* PAGE 4 STYLE: Crisp White Data-First Executive Analytics Header */}
+      <section className="border-b border-border-subtle bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs text-[#526063] mb-4">
+            <Link href="/" className="hover:text-brand-primary">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-brand-primary">Our Impact</span>
+          </div>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
+                Page 04 • Outcome Analytics &amp; Transparency
+              </p>
+              <h1 className="mt-2 font-editorial text-4xl font-semibold text-brand-primary sm:text-5xl">
+                Measurable Outcomes &amp; Community Impact
+              </h1>
+              <p className="mt-3 text-base text-[#526063]">
+                Track cumulative reach, state-wise district presence, stakeholder partnerships, and real stories from the field.
+              </p>
+            </div>
+            <a
+              href="#reports"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-sm font-semibold text-white hover:bg-brand-secondary shrink-0"
+            >
+              <FileTextIcon className="h-4 w-4" />
+              <span>Annual Impact Reports</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
         <section id="at-a-glance" className="scroll-mt-28 space-y-10">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-              I. Impact at a Glance
-            </p>
-            <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
-              Interactive Impact Dashboard
-            </h2>
-          </div>
-
           <ImpactDashboard />
 
           <div className="grid gap-6 md:grid-cols-2">
             {IMPACT_DIMENSIONS.map((dim) => (
               <article key={dim.title} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-                <h3 className="font-editorial text-xl font-semibold text-brand-primary">{dim.title}</h3>
+                <h2 className="font-editorial text-xl font-semibold text-brand-primary">{dim.title}</h2>
                 <p className="mt-2 text-sm text-[#526063]">{dim.summary}</p>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#394649]">
                   {dim.highlights.map((h) => (
@@ -57,55 +73,8 @@ export default function ImpactPage() {
         </section>
 
         <section id="stories-of-change" className="scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-            II. Stories of Change
-          </p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
-            Collective &amp; Community Case Studies
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {storiesOfChange.map((story) => (
-              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-                <span className="inline-block rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
-                  {story.initiative}
-                </span>
-                <h3 className="mt-3 font-editorial text-2xl font-semibold text-brand-primary">{story.headline}</h3>
-                <p className="mt-3 text-sm italic leading-relaxed text-[#394649]">&ldquo;{story.quote}&rdquo;</p>
-                <div className="mt-5 border-t border-border-subtle pt-4 text-xs text-[#526063]">
-                  <div className="font-semibold text-brand-primary">
-                    {story.name} • {story.location}
-                  </div>
-                  <div className="mt-1">{story.outcome}</div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="beneficiary-stories" className="scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-            III. Beneficiary Stories
-          </p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
-            Individual Journeys
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {beneficiaryStories.map((story) => (
-              <article key={story.id} className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-                <span className="inline-block rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
-                  {story.initiative}
-                </span>
-                <h3 className="mt-3 font-editorial text-2xl font-semibold text-brand-primary">{story.headline}</h3>
-                <p className="mt-3 text-sm italic leading-relaxed text-[#394649]">&ldquo;{story.quote}&rdquo;</p>
-                <div className="mt-5 border-t border-border-subtle pt-4 text-xs text-[#526063]">
-                  <div className="font-semibold text-brand-primary">
-                    {story.name} • {story.location}
-                  </div>
-                  <div className="mt-1">{story.outcome}</div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <div id="beneficiary-stories" className="scroll-mt-28" />
+          <StoriesExplorer />
         </section>
 
         <section id="reports" className="rounded-2xl border border-border-subtle bg-surface-muted/70 p-8 scroll-mt-28">

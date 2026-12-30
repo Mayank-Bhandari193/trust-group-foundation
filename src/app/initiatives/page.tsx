@@ -1,9 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { PageHeader } from "@/components/PageHeader";
-import { INITIATIVES } from "@/data/foundation";
+import { InitiativesDirectory } from "@/components/InitiativesDirectory";
 import { buildPageMetadata } from "@/lib/seo";
-import { ArrowRightIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
   title: "Our Initiatives",
@@ -15,63 +12,40 @@ export const metadata = buildPageMetadata({
 export default function InitiativesIndexPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Section 02 • Our Initiatives"
-        title="Seven Dedicated Pathways to Inclusive Development"
-        description="Every initiative maintains a dedicated programme page detailing the social issue addressed, objectives, geographical footprint, measurable outcomes, and related research."
-        breadcrumbs={[{ label: "Our Initiatives" }]}
-      />
+      {/* PAGE 2 STYLE: Warm Terracotta-Gold Accent Directory Banner */}
+      <section className="border-b border-border-subtle bg-gradient-to-br from-[#1b4d52] to-brand-primary text-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs text-white/70 mb-4">
+            <Link href="/" className="hover:text-white">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-white">Our Initiatives</span>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
+                Page 02 • Our Initiatives
+              </p>
+              <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
+                Seven Dedicated Pathways to Inclusive Development
+              </h1>
+              <p className="mt-4 max-w-2xl text-base text-white/85">
+                Filter our programmes by theme and open each initiative&apos;s dedicated landing page for objectives, geography, measurable outcomes, and related reports.
+              </p>
+            </div>
+            <div className="lg:col-span-4 rounded-xl border border-white/15 bg-white/10 p-4 text-xs text-white/90">
+              <div className="font-semibold text-brand-accent uppercase tracking-wider">Content Standard</div>
+              <p className="mt-1">
+                Every initiative page includes social issue analysis, regional footprint, outcomes, and verified FAQs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-7 md:grid-cols-2">
-          {INITIATIVES.map((item, idx) => (
-            <article
-              key={item.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div>
-                <div className="relative aspect-[16/9] overflow-hidden bg-surface-muted">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-brand-primary/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                    Initiative 0{idx + 1} • {item.category}
-                  </span>
-                </div>
-                <div className="p-7 pb-4">
-                  <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#526063]">{item.summary}</p>
-                  <div className="mt-4 space-y-2 border-t border-border-subtle pt-4 text-xs text-[#394649]">
-                    <div>
-                      <span className="font-semibold text-brand-primary">Target Group:</span>{" "}
-                      {item.beneficiariesAndOutcomes.targetGroup}
-                    </div>
-                    <div>
-                      <span className="font-semibold text-brand-primary">Coverage:</span>{" "}
-                      {item.geographicalCoverage.join(" • ")}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-7 pb-7 pt-2">
-                <Link
-                  href={`/initiatives/${item.slug}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary transition-colors"
-                >
-                  <span>View Initiative Landing Page</span>
-                  <ArrowRightIcon />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        <InitiativesDirectory />
       </div>
     </>
   );

@@ -50,7 +50,7 @@ export function Header() {
         </Link>
 
         {/* Desktop 8-Section Navigation */}
-        <nav aria-label="Main Website Navigation" className="hidden xl:flex items-center gap-1">
+        <nav aria-label="Main Website Navigation" className="hidden lg:flex items-center gap-0.5">
           {MAIN_NAVIGATION.map((item) => {
             const isActive =
               pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
@@ -65,14 +65,14 @@ export function Header() {
               >
                 <Link
                   href={item.href}
-                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-2 text-[12px] xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-surface-muted text-brand-primary font-semibold"
+                      ? "bg-brand-primary text-white font-semibold"
                       : "text-foreground/85 hover:bg-surface-muted hover:text-brand-primary"
                   }`}
                 >
                   <span>{item.label}</span>
-                  <ChevronDownIcon className="h-3.5 w-3.5 opacity-60" />
+                  <ChevronDownIcon className="h-3 w-3 opacity-60" />
                 </Link>
 
                 {isOpen && (
@@ -103,7 +103,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="xl:hidden inline-flex items-center justify-center rounded-lg border border-border-subtle p-2 text-brand-primary hover:bg-surface-muted"
+          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-border-subtle p-2 text-brand-primary hover:bg-surface-muted"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
         >
@@ -115,7 +115,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="xl:hidden border-t border-border-subtle bg-surface max-h-[80vh] overflow-y-auto px-4 py-4 sm:px-6"
+          className="lg:hidden border-t border-border-subtle bg-surface max-h-[80vh] overflow-y-auto px-4 py-4 sm:px-6"
         >
           <div className="space-y-3">
             {MAIN_NAVIGATION.map((item) => (

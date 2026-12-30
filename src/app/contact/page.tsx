@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/PageHeader";
+import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE_CONFIG } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
@@ -14,12 +14,70 @@ export const metadata = buildPageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Section 08 • Contact Us"
-        title="Connect, Collaborate or Join Our Field Team"
-        description="Submit general enquiries, school/NGO workshop requests, or career and volunteering applications."
-        breadcrumbs={[{ label: "Contact Us" }]}
-      />
+      {/* PAGE 8 STYLE: Multi-Channel Action Hub Header */}
+      <section className="border-b border-border-subtle bg-surface-muted/80">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs text-[#526063] mb-4">
+            <Link href="/" className="hover:text-brand-primary">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-brand-primary">Contact Us</span>
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
+            Page 08 • Contact &amp; Careers
+          </p>
+          <h1 className="mt-2 font-editorial text-4xl font-semibold text-brand-primary sm:text-5xl">
+            Connect, Collaborate or Join Our Field Team
+          </h1>
+
+          {/* 3 Quick Channel Cards */}
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <a
+              href="#enquiries"
+              className="rounded-xl border border-border-subtle bg-surface p-5 shadow-sm hover:border-brand-primary/40 transition-colors"
+            >
+              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                Channel 01
+              </div>
+              <div className="mt-1 font-editorial text-lg font-semibold text-brand-primary">
+                General &amp; NGO Enquiries
+              </div>
+              <p className="mt-1 text-xs text-[#526063]">
+                Workshop requests, school partnerships, and public queries.
+              </p>
+            </a>
+            <a
+              href="#career"
+              className="rounded-xl border border-border-subtle bg-surface p-5 shadow-sm hover:border-brand-primary/40 transition-colors"
+            >
+              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                Channel 02
+              </div>
+              <div className="mt-1 font-editorial text-lg font-semibold text-brand-primary">
+                Careers &amp; Fellowships
+              </div>
+              <p className="mt-1 text-xs text-[#526063]">
+                Field coordinators, educators, and social impact interns.
+              </p>
+            </a>
+            <a
+              href="#location"
+              className="rounded-xl border border-border-subtle bg-surface p-5 shadow-sm hover:border-brand-primary/40 transition-colors"
+            >
+              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                Channel 03
+              </div>
+              <div className="mt-1 font-editorial text-lg font-semibold text-brand-primary">
+                Registered Office &amp; Map
+              </div>
+              <p className="mt-1 text-xs text-[#526063]">
+                Bandra Kurla Complex, Mumbai — {SITE_CONFIG.phone}
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
