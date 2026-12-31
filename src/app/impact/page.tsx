@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { ImpactDashboard } from "@/components/ImpactDashboard";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
 import { StoriesExplorer } from "@/components/StoriesExplorer";
 import { IMPACT_DIMENSIONS, INSIGHTS, SITE_CONFIG } from "@/data/foundation";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { CheckCircleIcon, FileTextIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
-  title: "Our Impact",
+  title: "Our Impact — Metrics, Stories & Annual Reports",
   description:
-    "View Trust Group Foundation's impact dashboard, social impact metrics, stakeholder engagement, stories of change, beneficiary stories, and annual impact reports.",
+    "View Trust Group Foundation's impact dashboard, social impact metrics, stakeholder engagement, stories of change, beneficiary stories, and annual reports.",
   path: "/impact",
+  keywords: ["Trust Group Foundation impact", "CSR outcomes India", "beneficiary stories"],
 });
 
 export default function ImpactPage() {
@@ -17,51 +20,60 @@ export default function ImpactPage() {
 
   return (
     <>
-      <section className="border-b border-border-subtle bg-[#f9f4ee]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs text-[#666666] mb-3">
-            <Link href="/" className="hover:text-[#856323]">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="font-medium text-[#1b1b1b]">Our Impact</span>
-          </div>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
-                Our Impact
-              </p>
-              <h1 className="mt-2 font-editorial text-3xl font-semibold text-[#090909] sm:text-4xl">
-                Community Reach &amp; Programme Outcomes
-              </h1>
-              <p className="mt-3 text-base text-[#444444]">
-                Cumulative beneficiary reach, state-wise district footprint, field stories, and annual impact reports.
-              </p>
-            </div>
-            <a
-              href="#reports"
-              className="inline-flex items-center gap-2 rounded bg-[#856323] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#6d501b] shrink-0"
-            >
-              <FileTextIcon className="h-4 w-4" />
-              <span>Annual Impact Reports</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Our Impact", path: "/impact" },
+        ])}
+      />
+
+      <PageHeader
+        eyebrow="Our Impact"
+        title="Community Reach & Measurable Outcomes"
+        description="Explore cumulative beneficiary reach, state-wise district presence, stories from the field, and annual social impact reports."
+        breadcrumbs={[{ label: "Our Impact" }]}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
-        <section id="at-a-glance" className="scroll-mt-28 space-y-8">
+        <div className="flex flex-wrap gap-3 border-b border-border-subtle pb-5">
+          <Link
+            href="/impact/at-a-glance"
+            className="rounded-full bg-[#00b965] px-5 py-2 text-xs font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
+          >
+            Impact at a Glance →
+          </Link>
+          <Link
+            href="/impact/stories-of-change"
+            className="rounded-full border border-border-subtle bg-[#f8f5f0] px-5 py-2 text-xs font-semibold text-[#282828] hover:border-[#00b965]"
+          >
+            Stories of Change →
+          </Link>
+          <Link
+            href="/impact/beneficiary-stories"
+            className="rounded-full border border-border-subtle bg-[#f8f5f0] px-5 py-2 text-xs font-semibold text-[#282828] hover:border-[#00b965]"
+          >
+            Beneficiary Stories →
+          </Link>
+          <Link
+            href="/impact/reports"
+            className="rounded-full border border-border-subtle bg-[#f8f5f0] px-5 py-2 text-xs font-semibold text-[#282828] hover:border-[#00b965]"
+          >
+            Annual Impact Reports →
+          </Link>
+        </div>
+
+        <section className="space-y-8">
           <ImpactDashboard />
 
           <div className="grid gap-6 md:grid-cols-2">
             {IMPACT_DIMENSIONS.map((dim) => (
-              <article key={dim.title} className="rounded-md border border-border-subtle bg-white p-6">
-                <h2 className="font-editorial text-xl font-semibold text-[#090909]">{dim.title}</h2>
+              <article key={dim.title} className="rounded border border-border-subtle bg-white p-6">
+                <h2 className="font-editorial text-xl font-bold text-[#282828]">{dim.title}</h2>
                 <p className="mt-2 text-sm text-[#555555]">{dim.summary}</p>
-                <ul className="mt-4 space-y-2 text-sm text-[#333333]">
+                <ul className="mt-4 space-y-2 text-sm text-[#3f3f3f]">
                   {dim.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2.5">
-                      <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#856323] mt-1" />
+                      <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#00b965] mt-1" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -71,34 +83,33 @@ export default function ImpactPage() {
           </div>
         </section>
 
-        <section id="stories-of-change" className="scroll-mt-28">
-          <div id="beneficiary-stories" className="scroll-mt-28" />
+        <section>
           <StoriesExplorer />
         </section>
 
-        <section id="reports" className="rounded-md border border-border-subtle bg-[#f9f4ee] p-7 scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+        <section className="rounded border border-border-subtle bg-[#f8f5f0] p-7">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
             Annual Impact Reports
           </p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+          <h2 className="mt-1 font-editorial text-3xl font-bold text-[#282828] skt-heading-line">
             Published Impact Studies &amp; Policy Briefs
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
             {reports.map((rep) => (
               <Link
                 key={rep.id}
                 href={`/insights/${rep.slug}`}
-                className="flex items-start gap-4 rounded-md border border-border-subtle bg-white p-5 hover:border-[#856323] transition-colors"
+                className="flex items-start gap-4 rounded border border-border-subtle bg-white p-5 hover:border-[#00b965] transition-colors"
               >
-                <FileTextIcon className="h-5 w-5 shrink-0 text-[#856323] mt-1" />
+                <FileTextIcon className="h-5 w-5 shrink-0 text-[#00b965] mt-1" />
                 <div>
                   <div className="text-xs font-semibold text-[#666666]">
                     {rep.readTimeOrFormat} • {rep.date}
                   </div>
-                  <h3 className="mt-1 font-editorial text-lg font-semibold text-[#090909]">
+                  <h3 className="mt-1 font-editorial text-lg font-bold text-[#282828]">
                     {rep.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-[#555555]">{rep.summary}</p>
+                  <p className="mt-1.5 text-sm text-[#3f3f3f]">{rep.summary}</p>
                 </div>
               </Link>
             ))}

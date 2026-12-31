@@ -1,15 +1,11 @@
 /**
  * CMS-Ready Data Layer for Trust Group Foundation.
  *
- * For Option 2 (Next.js + Headless CMS such as Sanity or Strapi):
- * Each exported collection below mirrors a CMS document/schema type, including
- * SEO & GEO Admin Dashboard fields (`pageTitle`, `slug`, `metaTitle`, `metaDescription`,
- * `focusKeyword`, `imageAlt`, `faqs`, `schemaType`, `authorName`, `publishedDate`,
- * `updatedDate`, `canonicalUrl`, `noIndex`).
+ * Every collection below mirrors a headless CMS document model (e.g., Sanity or Strapi),
+ * including unique SEO and GEO fields for each individual page route.
  *
- * Note (Pre-Production Verification):
- * Statistics, addresses, trustee profiles, and compliance disclosures marked as
- * illustrative placeholders should be verified by the Foundation before final launch.
+ * Pre-Production Note: Illustrative sample metrics, office details, and compliance
+ * statements should be verified by the Foundation prior to final public launch.
  */
 
 import type { CmsSeoFields } from "@/lib/seo";
@@ -19,7 +15,7 @@ export const SITE_CONFIG = {
   shortName: "TGF",
   tagline: "Building Resilient Communities Through Inclusion, Knowledge & Dignity.",
   description:
-    "Trust Group Foundation supports social development across India through women empowerment, financial literacy, education, healthcare awareness and rural development initiatives.",
+    "Trust Group Foundation supports social development across India through women empowerment, financial literacy, education, healthcare awareness, and rural development initiatives.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://trust-group-foundation.vercel.app",
   email: "contact@trustgroupfoundation.org",
   careersEmail: "careers@trustgroupfoundation.org",
@@ -34,7 +30,7 @@ export const SITE_CONFIG = {
   registrationNote:
     "Registered Public Charitable Trust | Section 80G & CSR-1 Compliant (Illustrative Placeholder — Pending Client Verification)",
   verificationNotice:
-    "Prototype Content Notice: Sample impact metrics, field stories, office details, and statutory disclosures are illustrative placeholders pending final Foundation verification.",
+    "Pre-Launch Verification Note: Sample statistics, field stories, office details, and statutory disclosures shown here are illustrative placeholders pending final Foundation sign-off.",
   socialHandles: [
     { label: "LinkedIn", href: "https://www.linkedin.com" },
     { label: "X (Twitter)", href: "https://x.com" },
@@ -62,22 +58,22 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   {
     label: "Lives Touched",
     value: "2,40,000+",
-    context: "Direct and indirect beneficiaries across urban and rural programmes",
+    context: "Direct and indirect beneficiaries across urban and rural programmes in India.",
   },
   {
     label: "Women Entrepreneurs",
     value: "18,500+",
-    context: "Supported with livelihood skills, SHG collectives, and micro-enterprise training",
+    context: "Supported with livelihood skills, Self-Help Group collectives, and enterprise training.",
   },
   {
     label: "Districts Reached",
     value: "42",
-    context: "Active community partnerships across 9 Indian states",
+    context: "Active community partnerships spanning nine Indian states.",
   },
   {
     label: "Literacy Workshops",
     value: "1,350+",
-    context: "Structured financial, digital, and investor awareness sessions conducted",
+    context: "Structured financial, digital, and investor awareness sessions conducted.",
   },
 ];
 
@@ -91,28 +87,28 @@ export const IMPACT_DIMENSIONS: ImpactDimension[] = [
   {
     title: "Social Impact",
     summary:
-      "Measurable improvement in household financial resilience, school retention, and preventive healthcare access.",
+      "Measurable improvements in household financial resilience, school retention, and preventive healthcare access.",
     highlights: [
-      "78% of financial literacy participants adopted formal savings instruments within 6 months.",
-      "64% increase in women-led household income among SHG livelihood cohorts.",
+      "78% of financial literacy participants adopted formal savings instruments within six months.",
+      "64% increase in women-led household income recorded across Self-Help Group livelihood cohorts.",
     ],
   },
   {
     title: "Branding & Visibility",
     summary:
-      "Recognised as a credible, non-commercial civic institution focused purely on transparent community outcomes.",
+      "Recognised as a credible, non-commercial civic institution focused strictly on transparent community outcomes.",
     highlights: [
-      "Featured in national development forums and state CSR roundtables.",
+      "Featured across national development forums and state CSR roundtables.",
       "Consistent public reporting aligned with national ESG and social impact benchmarks.",
     ],
   },
   {
-    title: "Strengthening Relationship with Stakeholders",
+    title: "Strengthening Relationships with Stakeholders",
     summary:
-      "Long-term collaboration with Panchayati Raj institutions, district hospitals, schools, and grassroots NGOs.",
+      "Long-term collaboration with Panchayati Raj institutions, district hospitals, public schools, and grassroots NGOs.",
     highlights: [
-      "55+ grassroots implementation partners and academic institutions.",
-      "Quarterly community review circles ensuring local ownership.",
+      "Over 55 grassroots implementation partners and academic institutions.",
+      "Quarterly community review circles that ensure local participation and ownership.",
     ],
   },
   {
@@ -120,8 +116,8 @@ export const IMPACT_DIMENSIONS: ImpactDimension[] = [
     summary:
       "Prioritising underserved women, first-generation learners, rural artisans, and low-income families.",
     highlights: [
-      "62% women and adolescent girls among total programme participants.",
-      "Dedicated accessibility support in regional languages across field centres.",
+      "62% of total programme participants are women and adolescent girls.",
+      "Dedicated learning materials in regional languages across all field centres.",
     ],
   },
 ];
@@ -170,10 +166,10 @@ export const INITIATIVES: Initiative[] = [
       "Enable direct access to formal banking, credit linkages, and regional buyer networks.",
     ],
     programmeMethodology:
-      "Co-designed with state livelihood missions and local NGOs, the programme follows a 3-stage cohort model: vocational & business readiness bootcamps, SHG collective formation with toolkit support, and 6-month post-training market linkage mentoring.",
+      "Co-designed with state livelihood missions and local NGOs, the programme follows a three-stage cohort model: vocational and business readiness bootcamps, SHG collective formation with toolkit support, and six months of post-training market-linkage mentoring.",
     programmeDetails: [
-      "12-week modular entrepreneurship and craft/service upskilling bootcamps.",
-      "Seed toolkit grants and mentorship from local enterprise fellows.",
+      "12-week modular entrepreneurship, craft, and service upskilling bootcamps.",
+      "Seed toolkit grants and ongoing mentorship from local enterprise fellows.",
       "Digital payment onboarding and quality-standard certification workshops.",
     ],
     geographicalCoverage: [
@@ -182,7 +178,7 @@ export const INITIATIVES: Initiative[] = [
       "Odisha (Cuttack, Puri)",
     ],
     beneficiariesAndOutcomes: {
-      targetGroup: "Rural & peri-urban women aged 18–50 and women-led SHGs",
+      targetGroup: "Rural and peri-urban women aged 18 to 50 and women-led SHGs",
       reach: "18,500+ women trained across 420 SHG clusters",
       outcomes: [
         "11,200+ micro-enterprises launched or formalised.",
@@ -190,16 +186,16 @@ export const INITIATIVES: Initiative[] = [
         "92% bank account and digital-ledger adoption rate.",
       ],
     },
-    mediaCaption: "Women producer collective exhibition & enterprise workshop in Maharashtra",
+    mediaCaption: "Women producer collective exhibition and enterprise workshop in Maharashtra",
     relatedPublications: [
       {
-        title: "SHG-to-Enterprise Transition Study 2025",
-        type: "Impact Brief",
-        year: "2025",
+        title: "Annual Social Impact Report 2025–26",
+        type: "Impact Report",
+        year: "2026",
         insightSlug: "annual-impact-report-2025-26-42-districts",
       },
       {
-        title: "Strengthening Last-Mile Cyber-Financial Safety for Rural Women",
+        title: "Policy Brief: Digital Financial Safety for Rural Women SHGs",
         type: "Policy Brief",
         year: "2026",
         insightSlug: "cyber-financial-safety-rural-women-policy-brief",
@@ -218,7 +214,7 @@ export const INITIATIVES: Initiative[] = [
       {
         question: "Does the Foundation provide ongoing mentorship after training?",
         answer:
-          "Yes. Every cohort receives 6 months of post-training handholding covering product quality, packaging, and market linkages.",
+          "Yes. Every cohort receives six months of post-training support covering product quality, packaging, and market linkages.",
       },
     ],
     seo: {
@@ -248,7 +244,7 @@ export const INITIATIVES: Initiative[] = [
     summary:
       "Demystifying banking, budgeting, insurance, and fraud protection so underserved households can participate safely in the formal economy.",
     socialIssue:
-      "Low financial literacy exposes vulnerable families to predatory informal lending, digital payment fraud, and lack of emergency buffers.",
+      "Low financial literacy exposes vulnerable families to predatory informal lending, digital payment fraud, and a lack of emergency savings buffers.",
     objectives: [
       "Enable informed household budgeting, savings, and credit management.",
       "Increase awareness of government social security and micro-insurance schemes.",
@@ -273,13 +269,13 @@ export const INITIATIVES: Initiative[] = [
     mediaCaption: "Community financial literacy and digital fraud-awareness camp",
     relatedPublications: [
       {
-        title: "Why Vernacular Visual Storytelling Outperforms Jargon in Financial Literacy",
+        title: "How Vernacular Visual Storytelling Improves Rural Financial Literacy in India",
         type: "Field Blog",
         year: "2026",
         insightSlug: "vernacular-visual-storytelling-financial-literacy-india",
       },
       {
-        title: "Policy Brief: Cyber-Financial Safety for Rural Women",
+        title: "Policy Brief: Digital Financial Safety for Rural Women SHGs",
         type: "Policy Paper",
         year: "2026",
         insightSlug: "cyber-financial-safety-rural-women-policy-brief",
@@ -293,7 +289,7 @@ export const INITIATIVES: Initiative[] = [
       {
         question: "Are any commercial financial products sold during literacy workshops?",
         answer:
-          "No. All Foundation financial literacy programmes are strictly educational, product-neutral, and free of commercial solicitation.",
+          "No. All Foundation financial literacy programmes are strictly educational, product-neutral, and free from commercial solicitation.",
       },
       {
         question: "Where does Trust Group Foundation conduct financial literacy programmes?",
@@ -328,14 +324,14 @@ export const INITIATIVES: Initiative[] = [
     summary:
       "Building unbiased, long-term financial planning and scam-awareness habits among students, young professionals, and families.",
     socialIssue:
-      "Rapid digital access without foundational investor education leads first-time earners toward unregulated schemes and short-term speculation.",
+      "Rapid digital access without foundational investor education often leads first-time earners toward unregulated schemes and short-term speculation.",
     objectives: [
-      "Teach fundamentals of goal-based planning, compounding, inflation, and diversification.",
+      "Teach the fundamentals of goal-based planning, compounding, inflation, and diversification.",
       "Train citizens to verify regulated intermediaries and spot Ponzi or phishing red flags.",
       "Partner with colleges and civic bodies for structured campus sessions.",
     ],
     programmeMethodology:
-      "Campus-and-community seminar series led by independent financial educators, combining bilingual open-access workbooks, risk-simulation exercises, and regulatory verification checklists.",
+      "A campus and community seminar series led by independent financial educators, combining bilingual open-access workbooks, risk-simulation exercises, and regulatory verification checklists.",
     programmeDetails: [
       "Campus investor literacy series across tier-2 and tier-3 colleges.",
       "Open-access bilingual handbooks and self-paced myth-busting guides.",
@@ -353,7 +349,7 @@ export const INITIATIVES: Initiative[] = [
     mediaCaption: "College campus investor awareness and scam-prevention seminar",
     relatedPublications: [
       {
-        title: "Why Vernacular Visual Storytelling Outperforms Jargon in Financial Literacy",
+        title: "How Vernacular Visual Storytelling Improves Rural Financial Literacy in India",
         type: "Field Blog",
         year: "2026",
         insightSlug: "vernacular-visual-storytelling-financial-literacy-india",
@@ -364,7 +360,7 @@ export const INITIATIVES: Initiative[] = [
       {
         question: "Who can invite Trust Group Foundation for an Investment Awareness session?",
         answer:
-          "Universities, colleges, teacher associations, and civic organisations can request a free educational workshop via the Contact Us page.",
+          "Universities, colleges, teacher associations, and civic organisations can request a free educational workshop through the Contact Us page.",
       },
     ],
     seo: {
@@ -396,7 +392,7 @@ export const INITIATIVES: Initiative[] = [
     socialIssue:
       "Learning gaps in foundational reading, numeracy, and digital fluency limit higher-education and career mobility for first-generation learners.",
     objectives: [
-      "Improve grade-appropriate reading and mathematics outcomes in grades 3–8.",
+      "Improve grade-appropriate reading and mathematics outcomes in grades 3 to 8.",
       "Equip rural schools with smart learning kits, libraries, and science labs.",
       "Provide scholarships and mentorship for meritorious girl students.",
     ],
@@ -409,23 +405,23 @@ export const INITIATIVES: Initiative[] = [
     ],
     geographicalCoverage: ["Maharashtra", "Gujarat", "Jharkhand", "Assam"],
     beneficiariesAndOutcomes: {
-      targetGroup: "School students (Grades 1–12) and government school teachers",
+      targetGroup: "School students (Grades 1 to 12) and government school teachers",
       reach: "44,000+ students across 185 partner schools",
       outcomes: [
-        "71% of remedial-cohort learners achieved grade-level numeracy within 1 academic year.",
+        "71% of remedial-cohort learners achieved grade-level numeracy within one academic year.",
         "94% school continuation rate among scholarship recipients.",
       ],
     },
     mediaCaption: "Community STEM lab and multilingual reading corner in action",
     relatedPublications: [
       {
-        title: "Annual Impact Report 2025–26: Evidence from 42 Districts",
+        title: "Social Impact Report India 2025–26: Outcomes Across 42 Districts",
         type: "Annual Report",
         year: "2026",
         insightSlug: "annual-impact-report-2025-26-42-districts",
       },
       {
-        title: "Quarterly Impact Dispatch — Q3 2026",
+        title: "Quarterly Impact Dispatch Q3 2026",
         type: "Newsletter",
         year: "2026",
         insightSlug: "quarterly-impact-dispatch-q3-2026",
@@ -439,7 +435,7 @@ export const INITIATIVES: Initiative[] = [
       {
         question: "How can schools partner for library or STEM lab support?",
         answer:
-          "Government and aided schools can submit a partnership request with enrolment details through our General Enquiries form.",
+          "Government and aided schools can submit a partnership request with enrolment details through our General Enquiries page.",
       },
     ],
     seo: {
@@ -472,17 +468,17 @@ export const INITIATIVES: Initiative[] = [
       "Delayed diagnosis and low awareness of preventive care cause avoidable out-of-pocket medical expenses for low-income households.",
     objectives: [
       "Conduct regular preventive screening camps for anaemia, diabetes, and hypertension.",
-      "Improve maternal, child nutrition, and adolescent menstrual hygiene practices.",
+      "Improve maternal nutrition, child nutrition, and adolescent menstrual hygiene practices.",
       "Help families navigate public health insurance and primary health centre services.",
     ],
     programmeMethodology:
-      "Mobile community screening camps executed jointly with district health authorities and ASHA/Anganwadi workers, paired with follow-up referral tracking to public hospitals and adolescent school health sessions.",
+      "Mobile community screening camps executed jointly with district health authorities and ASHA/Anganwadi workers, paired with follow-up referral tracking to public hospitals and school health sessions.",
     programmeDetails: [
       "Mobile health screening camps in collaboration with district medical officers.",
       "Community health worker (ASHA/Anganwadi) refresher workshops.",
       "Clean menstrual hygiene distribution and school health education drives.",
     ],
-    geographicalCoverage: ["Rural & tribal blocks in Maharashtra, Chhattisgarh, and Rajasthan"],
+    geographicalCoverage: ["Rural and tribal blocks in Maharashtra, Chhattisgarh, and Rajasthan"],
     beneficiariesAndOutcomes: {
       targetGroup: "Women, adolescent girls, senior citizens, and rural households",
       reach: "39,000+ residents screened across 210 health camps",
@@ -494,7 +490,7 @@ export const INITIATIVES: Initiative[] = [
     mediaCaption: "Preventive rural health check-up and maternal nutrition camp",
     relatedPublications: [
       {
-        title: "Annual Impact Report 2025–26: Evidence from 42 Districts",
+        title: "Social Impact Report India 2025–26: Outcomes Across 42 Districts",
         type: "Annual Report",
         year: "2026",
         insightSlug: "annual-impact-report-2025-26-42-districts",
@@ -560,13 +556,13 @@ export const INITIATIVES: Initiative[] = [
     mediaCaption: "Community watershed restoration and solar drinking water project",
     relatedPublications: [
       {
-        title: "Quarterly Impact Dispatch — Q3 2026",
+        title: "Quarterly Impact Dispatch Q3 2026",
         type: "Newsletter",
         year: "2026",
         insightSlug: "quarterly-impact-dispatch-q3-2026",
       },
       {
-        title: "Annual Impact Report 2025–26: Evidence from 42 Districts",
+        title: "Social Impact Report India 2025–26: Outcomes Across 42 Districts",
         type: "Annual Report",
         year: "2026",
         insightSlug: "annual-impact-report-2025-26-42-districts",
@@ -580,7 +576,7 @@ export const INITIATIVES: Initiative[] = [
       {
         question: "Who maintains the water and solar assets after completion?",
         answer:
-          "Local Village Water & Sanitation Committees are trained and handed over maintenance funds and technical manuals before project handover.",
+          "Local Village Water & Sanitation Committees are trained and provided with maintenance funds and technical manuals before project handover.",
       },
     ],
     seo: {
@@ -610,7 +606,7 @@ export const INITIATIVES: Initiative[] = [
     summary:
       "Documenting endangered folk arts, supporting traditional artisans, and nurturing intergenerational cultural knowledge.",
     socialIssue:
-      "Rapid urbanisation and lack of documentation put traditional crafts, oral histories, and regional performing arts at risk of disappearing.",
+      "Rapid urbanisation and a lack of documentation put traditional crafts, oral histories, and regional performing arts at risk of disappearing.",
     objectives: [
       "Create open digital archives of regional folk traditions, crafts, and oral literature.",
       "Provide fellowships and fair-trade showcases for master artisans.",
@@ -626,7 +622,7 @@ export const INITIATIVES: Initiative[] = [
     geographicalCoverage: ["Rajasthan", "Odisha", "Maharashtra", "West Bengal"],
     beneficiariesAndOutcomes: {
       targetGroup: "Traditional weavers, folk musicians, craftspeople, and youth apprentices",
-      reach: "1,400+ artisans supported & 120+ art forms documented",
+      reach: "1,400+ artisans supported and 120+ art forms documented",
       outcomes: [
         "320+ young apprentices trained under master craftspersons.",
         "Open-access digital heritage archive launched for researchers and schools.",
@@ -635,7 +631,7 @@ export const INITIATIVES: Initiative[] = [
     mediaCaption: "Master artisan fellowship and traditional craft documentation",
     relatedPublications: [
       {
-        title: "Annual Impact Report 2025–26: Evidence from 42 Districts",
+        title: "Social Impact Report India 2025–26: Outcomes Across 42 Districts",
         type: "Annual Report",
         year: "2026",
         insightSlug: "annual-impact-report-2025-26-42-districts",
@@ -679,6 +675,9 @@ export interface EventItem {
   relatedInitiativeSlug: string;
   summary: string;
   registrationNote: string;
+  details: string[];
+  highlights: string[];
+  seo: CmsSeoFields;
 }
 
 export const EVENTS: EventItem[] = [
@@ -694,7 +693,30 @@ export const EVENTS: EventItem[] = [
     relatedInitiativeSlug: "financial-inclusion",
     summary:
       "Bringing together state livelihood missions, civil society leaders, and researchers to share field learnings on household financial safety.",
-    registrationNote: "Open for NGO partners, researchers, and civic institutions via Enquiry form.",
+    registrationNote: "Open for NGO partners, researchers, and civic institutions via the General Enquiries page.",
+    details: [
+      "The one-day roundtable in Mumbai will examine practical ways to strengthen household savings, digital payment safety, and social-security access across rural and peri-urban India.",
+      "Panel sessions feature grassroots 'Sakhi' educators, state livelihood coordinators, and independent researchers sharing evidence from 760 community camps.",
+    ],
+    highlights: [
+      "Keynote dialogue on vernacular financial education across four states",
+      "Release of practical digital fraud-awareness toolkits for NGOs",
+      "Live stream access for partner colleges and community resource centres",
+    ],
+    seo: {
+      pageTitle: "National Roundtable on Grassroots Financial Resilience",
+      slug: "national-roundtable-grassroots-financial-resilience-2027",
+      metaTitle: "National Roundtable on Grassroots Financial Resilience | Feb 2027",
+      metaDescription:
+        "Join Trust Group Foundation's February 2027 roundtable in Mumbai and online on rural financial literacy, household savings, and digital safety.",
+      focusKeyword: "grassroots financial resilience roundtable Mumbai 2027",
+      imageAlt: "National Roundtable on Grassroots Financial Resilience banner",
+      schemaType: "Event",
+      authorName: "Trust Group Foundation Events Desk",
+      publishedDate: "2026-12-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "evt-2",
@@ -707,8 +729,31 @@ export const EVENTS: EventItem[] = [
     category: "Women Empowerment",
     relatedInitiativeSlug: "women-empowerment",
     summary:
-      "International Women's Day regional showcase featuring 85 women-led micro-enterprises, craft demonstrations, and buyer-seller meets.",
+      "An International Women's Day regional showcase featuring 85 women-led micro-enterprises, craft demonstrations, and buyer-seller meets.",
     registrationNote: "Open to public visitors and institutional buyers.",
+    details: [
+      "Hosted in Pune on International Women's Day, the Sakhi Mela brings together 85 Self-Help Group collectives from Maharashtra, Rajasthan, and Odisha.",
+      "Visitors and institutional procurement teams can explore handloom textiles, natural food products, and artisan crafts while attending live enterprise mentoring clinics.",
+    ],
+    highlights: [
+      "85 women-led SHG stalls showcasing regional products",
+      "Direct buyer-seller linkage desk and digital bookkeeping clinic",
+      "Recognition ceremony for emerging rural women entrepreneurs",
+    ],
+    seo: {
+      pageTitle: "Sakhi Women Enterprise Mela & SHG Showcase",
+      slug: "sakhi-women-enterprise-mela-pune-2027",
+      metaTitle: "Sakhi Women Enterprise Mela Pune | March 2027",
+      metaDescription:
+        "Explore 85 women-led SHG micro-enterprises and artisan crafts at the Sakhi Women Enterprise Mela in Pune on 8 March 2027.",
+      focusKeyword: "Sakhi Women Enterprise Mela Pune 2027",
+      imageAlt: "Women artisans exhibiting products at the Sakhi Enterprise Mela",
+      schemaType: "Event",
+      authorName: "Trust Group Foundation Events Desk",
+      publishedDate: "2026-12-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "evt-3",
@@ -721,8 +766,31 @@ export const EVENTS: EventItem[] = [
     category: "Healthcare Awareness",
     relatedInitiativeSlug: "healthcare-awareness",
     summary:
-      "Multi-specialty screening camp in partnership with district health officials covering maternal nutrition, vision, and anaemia checks.",
+      "A multi-specialty screening camp organised in partnership with district health officials covering maternal nutrition, vision, and anaemia checks.",
     registrationNote: "Walk-in community registration at the Gram Panchayat ground.",
+    details: [
+      "Organised alongside district medical officers and local ASHA workers, this full-day camp offers free preventive health screenings and follow-up hospital referral assistance.",
+      "Dedicated sessions for adolescent girls and expectant mothers focus on balanced local nutrition and menstrual hygiene awareness.",
+    ],
+    highlights: [
+      "Free haemoglobin, blood pressure, blood sugar, and vision screenings",
+      "Maternal nutrition counselling with Anganwadi supervisors",
+      "Public health entitlement and Ayushman registration helpdesk",
+    ],
+    seo: {
+      pageTitle: "Rural Preventive Health & Nutrition Mega Camp",
+      slug: "rural-preventive-health-nutrition-camp-palghar-2027",
+      metaTitle: "Rural Preventive Health & Nutrition Camp Palghar | March 2027",
+      metaDescription:
+        "Free preventive health screenings, anaemia checks, and maternal nutrition guidance in Palghar District on 22 March 2027.",
+      focusKeyword: "rural health camp Palghar Maharashtra 2027",
+      imageAlt: "Preventive health camp in Palghar District",
+      schemaType: "Event",
+      authorName: "Trust Group Foundation Health Advisory",
+      publishedDate: "2026-12-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "evt-4",
@@ -736,7 +804,30 @@ export const EVENTS: EventItem[] = [
     relatedInitiativeSlug: "rural-community-development",
     summary:
       "Presented audited programme outcomes across 42 districts, honoured 15 community changemakers, and published the Annual Impact Report.",
-    registrationNote: "Summary report and photo highlights available in Media & Impact sections.",
+    registrationNote: "Summary report and highlights are available in our Impact and Insights sections.",
+    details: [
+      "Held in New Delhi in November 2026, the Annual Impact Conclave brought together grassroots implementation partners, trustees, and social policy practitioners.",
+      "The Foundation released its Annual Social Impact Report 2025–26 and honoured 15 community fellows for leadership in water conservation, women's collectives, and rural schooling.",
+    ],
+    highlights: [
+      "Launch of the 42-district Annual Social Impact Report 2025–26",
+      "15 community changemakers recognised for grassroots impact",
+      "Open review session on third-party evaluation methodologies",
+    ],
+    seo: {
+      pageTitle: "Annual Impact Conclave & Report Release 2025–26",
+      slug: "annual-impact-conclave-report-release-2026",
+      metaTitle: "Annual Impact Conclave & Report Release 2025–26 | New Delhi",
+      metaDescription:
+        "Highlights from Trust Group Foundation's Annual Impact Conclave in New Delhi presenting social development outcomes across 42 districts.",
+      focusKeyword: "Annual Impact Conclave New Delhi 2026",
+      imageAlt: "Community leaders at the Annual Impact Conclave in New Delhi",
+      schemaType: "Event",
+      authorName: "Trust Group Foundation Events Desk",
+      publishedDate: "2026-11-14",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "evt-5",
@@ -751,11 +842,35 @@ export const EVENTS: EventItem[] = [
     summary:
       "Over 1,200 government school students showcased low-cost science innovations and foundational numeracy projects.",
     registrationNote: "Event concluded — highlights archived.",
+    details: [
+      "More than 1,200 students from 65 partner government schools across Udaipur district participated in hands-on science demonstrations, mathematics relays, and reading circles.",
+      "Teachers also joined peer workshops on activity-based classroom learning kits.",
+    ],
+    highlights: [
+      "1,200+ students from 65 rural schools participated",
+      "45 student-built low-cost science and water-testing models exhibited",
+      "Best-performing school libraries awarded supplementary STEM kits",
+    ],
+    seo: {
+      pageTitle: "District STEM & Digital Literacy Olympiad — Udaipur",
+      slug: "district-stem-digital-literacy-olympiad-udaipur-2026",
+      metaTitle: "District STEM & Digital Literacy Olympiad Udaipur 2026",
+      metaDescription:
+        "Over 1,200 government school students showcased STEM projects and numeracy skills at the Udaipur District Olympiad.",
+      focusKeyword: "STEM literacy olympiad Udaipur rural schools",
+      imageAlt: "Government school students showcasing STEM models in Udaipur",
+      schemaType: "Event",
+      authorName: "Trust Group Foundation Education Desk",
+      publishedDate: "2026-09-05",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
 ];
 
 export interface StoryItem {
   id: string;
+  slug: string;
   type: "story-of-change" | "beneficiary";
   name: string;
   location: string;
@@ -764,11 +879,14 @@ export interface StoryItem {
   headline: string;
   quote: string;
   outcome: string;
+  fullStory: string[];
+  seo: CmsSeoFields;
 }
 
 export const STORIES: StoryItem[] = [
   {
     id: "st-1",
+    slug: "savita-deshmukh-unnati-shg-apparel-collective",
     type: "story-of-change",
     name: "Savita Deshmukh & Unnati SHG",
     location: "Nashik, Maharashtra",
@@ -777,10 +895,30 @@ export const STORIES: StoryItem[] = [
     headline: "From Home-Based Tailoring to a 24-Woman Apparel Collective",
     quote:
       "The enterprise training helped us standardise our sizing, keep clean accounts, and supply school uniforms directly to six local schools.",
-    outcome: "Collective revenue grew 3x within 14 months, creating steady livelihoods for 24 rural families.",
+    outcome: "Collective revenue grew threefold within 14 months, creating steady livelihoods for 24 rural families.",
+    fullStory: [
+      "Before joining the Foundation's 12-week entrepreneurship bootcamp, Savita Deshmukh and three neighbours took irregular tailoring orders from home in Nashik district, earning modest seasonal income without formal pricing or quality checks.",
+      "With seed sewing toolkits, pattern-standardisation sessions, and digital bookkeeping mentorship, they formed the 24-member Unnati Self-Help Group collective.",
+      "Within 14 months, the collective secured recurring annual uniform contracts from six local schools and opened a shared workshop space managed entirely by its women members.",
+    ],
+    seo: {
+      pageTitle: "Unnati SHG Apparel Collective Story",
+      slug: "savita-deshmukh-unnati-shg-apparel-collective",
+      metaTitle: "Savita Deshmukh & Unnati SHG Story | Women Empowerment",
+      metaDescription:
+        "How 24 rural women in Nashik grew home-based tailoring into a thriving school-uniform apparel collective with Trust Group Foundation.",
+      focusKeyword: "Unnati SHG women empowerment story Nashik",
+      imageAlt: "Women artisans working together in a tailoring collective",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Impact Desk",
+      publishedDate: "2026-10-12",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "st-2",
+    slug: "rameshwar-meena-formal-savings-fraud-literacy",
     type: "beneficiary",
     name: "Rameshwar Meena",
     location: "Alwar, Rajasthan",
@@ -789,10 +927,30 @@ export const STORIES: StoryItem[] = [
     headline: "Protecting Harvest Earnings Through Formal Savings & Fraud Literacy",
     quote:
       "After attending the village camp, I stopped relying on high-interest informal loans and learned how to spot fake payment links.",
-    outcome: "Opened a family savings buffer and enrolled in government crop & health protection.",
+    outcome: "Opened a family savings buffer and enrolled in government crop and health protection schemes.",
+    fullStory: [
+      "Smallholder farmer Rameshwar Meena previously borrowed from informal local lenders every sowing season at steep interest rates and hesitated to use digital bank services out of fear of fraud.",
+      "During a Sakhi financial literacy camp in Alwar, he participated in vernacular budgeting exercises and live demonstrations showing how to verify UPI requests and protect one-time passwords.",
+      "With guided assistance at the follow-up camp, he updated his KYC records, started a dedicated household emergency savings account, and enrolled his family in formal micro-insurance.",
+    ],
+    seo: {
+      pageTitle: "Rameshwar Meena — Financial Literacy Story",
+      slug: "rameshwar-meena-formal-savings-fraud-literacy",
+      metaTitle: "Protecting Harvest Earnings Through Financial Literacy | Alwar",
+      metaDescription:
+        "Beneficiary story of smallholder farmer Rameshwar Meena adopting formal savings and digital fraud protection in Alwar, Rajasthan.",
+      focusKeyword: "rural financial literacy beneficiary story Rajasthan",
+      imageAlt: "Village financial literacy workshop participants",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Impact Desk",
+      publishedDate: "2026-10-18",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "st-3",
+    slug: "palghar-solar-reading-corners-tribal-schools",
     type: "story-of-change",
     name: "Zilla Parishad School Cluster",
     location: "Palghar, Maharashtra",
@@ -801,10 +959,30 @@ export const STORIES: StoryItem[] = [
     headline: "Solar Reading Corners Transform Attendance in Tribal Hamlets",
     quote:
       "Children who once hesitated to read aloud now lead weekly storytelling circles and science experiments.",
-    outcome: "Foundational reading fluency improved from 38% to 79% across Grade 4 students in one year.",
+    outcome: "Foundational reading fluency improved from 38% to 79% among Grade 4 students in one year.",
+    fullStory: [
+      "Across 14 remote primary schools in Palghar district, frequent afternoon power cuts and limited bilingual reading books made classroom engagement difficult.",
+      "Partnering with school management committees, Trust Group Foundation installed solar-powered reading lights, 300-book multilingual libraries, and hands-on numeracy kits.",
+      "Guided by trained local youth fellows, Grade 4 reading fluency rose from 38% at baseline to 79% by the end of the academic year, alongside measurable gains in daily attendance.",
+    ],
+    seo: {
+      pageTitle: "Solar Reading Corners in Palghar Schools",
+      slug: "palghar-solar-reading-corners-tribal-schools",
+      metaTitle: "Solar Reading Corners Transform Tribal Schools in Palghar",
+      metaDescription:
+        "Case study showing how solar reading corners and local youth fellows lifted Grade 4 reading fluency to 79% in Palghar schools.",
+      focusKeyword: "solar reading corners tribal schools Palghar",
+      imageAlt: "School children reading in a bright solar-lit classroom",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Education Desk",
+      publishedDate: "2026-11-02",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "st-4",
+    slug: "anjali-behera-preserving-pattachitra-craft-odisha",
     type: "beneficiary",
     name: "Anjali Behera",
     location: "Puri, Odisha",
@@ -814,6 +992,25 @@ export const STORIES: StoryItem[] = [
     quote:
       "The artisan fellowship gave our youth a dignified stipend so they could learn traditional natural-dye painting without migrating.",
     outcome: "18 young apprentices completed certification and exhibited at two national craft fairs.",
+    fullStory: [
+      "Master Pattachitra painter Anjali Behera saw younger family members leaving her village in Puri for casual urban work because traditional natural-pigment preparation requires months of unpaid apprenticeship.",
+      "Through the Foundation's Artisan-in-Residence Fellowship, Anjali mentored 18 young learners who received monthly training stipends while documenting mineral and botanical dye recipes.",
+      "All 18 apprentices graduated with portfolio certification and showcased their scrolls at two national craft exhibitions.",
+    ],
+    seo: {
+      pageTitle: "Anjali Behera — Pattachitra Heritage Story",
+      slug: "anjali-behera-preserving-pattachitra-craft-odisha",
+      metaTitle: "Preserving Pattachitra Craft in Puri, Odisha | Trust Group Foundation",
+      metaDescription:
+        "How master artisan fellowships enabled 18 young apprentices in Puri, Odisha to carry forward traditional Pattachitra scroll painting.",
+      focusKeyword: "Pattachitra artisan fellowship Puri Odisha",
+      imageAlt: "Traditional artisan mentoring young craft learners",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Heritage Desk",
+      publishedDate: "2026-11-10",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
 ];
 
@@ -841,17 +1038,17 @@ export const INSIGHTS: InsightItem[] = [
     date: "November 2026",
     author: "Impact & Monitoring Team, TGF",
     summary:
-      "Comprehensive review of social outcomes, beneficiary demographics, audited CSR deployment, and third-party programme evaluations across 9 Indian states.",
+      "A comprehensive review of social outcomes, beneficiary demographics, audited CSR deployment, and third-party programme evaluations across nine Indian states.",
     readTimeOrFormat: "PDF Report • 48 Pages",
     body: [
       "Trust Group Foundation's Annual Impact Report 2025–26 documents field outcomes from 42 districts across Maharashtra, Rajasthan, Odisha, Madhya Pradesh, Uttar Pradesh, Bihar, Gujarat, Jharkhand, and Chhattisgarh.",
       "Across seven core social development programmes, monitoring teams tracked household income resilience, SHG enterprise formalisation, foundational student numeracy, preventive health referrals, and village water storage capacity.",
-      "Every dataset undergoes quarterly community review circles and third-party verification before publication to ensure complete transparency for grassroots partners, regulators, and citizens.",
+      "Every dataset undergoes quarterly community review circles and independent verification prior to publication to maintain complete transparency for grassroots partners, regulators, and citizens.",
     ],
     keyTakeaways: [
-      "2,40,000+ lives touched across 9 Indian states through non-commercial community programmes.",
-      "18,500+ women supported via 420 SHG livelihood clusters with 92% digital-ledger adoption.",
-      "42 village water harvesting structures restored, adding 180M+ litres of community storage capacity.",
+      "2,40,000+ lives touched across nine Indian states through non-commercial community programmes.",
+      "18,500+ women supported through 420 SHG livelihood clusters with 92% digital-ledger adoption.",
+      "42 village water harvesting structures restored, adding over 180 million litres of community storage capacity.",
     ],
     relatedInitiativeSlugs: [
       "women-empowerment",
@@ -867,7 +1064,7 @@ export const INSIGHTS: InsightItem[] = [
       metaDescription:
         "Read Trust Group Foundation's Annual Social Impact Report covering 42 districts across India in women empowerment, education, healthcare, and rural resilience.",
       focusKeyword: "CSR social impact report India 2025-26",
-      imageAlt: "Annual Social Impact Report cover summary for Trust Group Foundation",
+      imageAlt: "Annual Social Impact Report summary for Trust Group Foundation",
       schemaType: "Article",
       authorName: "Impact & Monitoring Team, TGF",
       publishedDate: "2026-11-14",
@@ -887,11 +1084,11 @@ export const INSIGHTS: InsightItem[] = [
     readTimeOrFormat: "6 min read",
     body: [
       "Traditional classroom presentations filled with banking jargon rarely change financial behaviour among first-time bank users. Across 760 community financial literacy camps in Maharashtra, Madhya Pradesh, Uttar Pradesh, and Bihar, local-language visual storyboards outperformed text manuals by a wide margin.",
-      "By training embedded 'Sakhi' community educators to run hands-on household budgeting games and live UPI scam-recognition drills, families immediately connect abstract concepts like emergency funds and OTP safety to daily harvest and wage cycles.",
+      "By training embedded 'Sakhi' community educators to run hands-on household budgeting games and live UPI scam-recognition drills, families immediately connect concepts like emergency funds and OTP safety to daily harvest and wage cycles.",
       "Within six months of attending a Sakhi-led camp, 78% of surveyed participants adopted formal savings instruments and over 34,000 individuals completed micro-insurance or pension enrolment.",
     ],
     keyTakeaways: [
-      "Local-language roleplay improves retention of digital fraud red flags.",
+      "Local-language roleplay significantly improves retention of digital fraud warning signs.",
       "Product-neutral, non-commercial education builds long-term community trust.",
       "Embedded village educators ensure follow-up support for KYC and pension enrolment.",
     ],
@@ -919,16 +1116,16 @@ export const INSIGHTS: InsightItem[] = [
     date: "October 2026",
     author: "TGF Editorial Desk",
     summary:
-      "Highlights from monsoon watershed restoration in Marathwada, new solar STEM labs in Jharkhand, and upcoming winter preventive health camps.",
+      "Highlights from monsoon watershed restoration in Marathwada, new solar STEM labs in Jharkhand, and winter preventive health camps.",
     readTimeOrFormat: "Newsletter • Issue #14",
     body: [
       "Issue #14 of the Quarterly Impact Dispatch covers post-monsoon check-dam storage measurements across 68 villages in Marathwada, Vidarbha, Bundelkhand, and Kutch.",
-      "In Jharkhand and Assam, 24 partner government schools inaugurated solar-powered reading and STEM corners, supporting foundational numeracy in grades 3–8.",
-      "The dispatch also outlines preparations for winter preventive health and maternal nutrition screening camps with district medical officers.",
+      "In Jharkhand and Assam, 24 partner government schools inaugurated solar-powered reading and STEM corners supporting foundational numeracy in grades 3 to 8.",
+      "This dispatch also outlines preparations for winter preventive health and maternal nutrition screening camps with district medical officers.",
     ],
     keyTakeaways: [
-      "180M+ litres of restored village water storage capacity recorded post-monsoon.",
-      "24 new solar STEM and reading corners launched in partner schools.",
+      "Over 180 million litres of restored village water storage capacity recorded post-monsoon.",
+      "24 new solar STEM and reading corners launched in partner public schools.",
       "District health partnerships expanded for winter anaemia and nutrition screenings.",
     ],
     relatedInitiativeSlugs: ["rural-community-development", "education-learning", "healthcare-awareness"],
@@ -959,12 +1156,12 @@ export const INSIGHTS: InsightItem[] = [
     readTimeOrFormat: "Policy Paper • 18 Pages",
     body: [
       "As Self-Help Groups rapidly transition to digital ledgers and UPI merchant transactions, rural women entrepreneurs face growing exposure to phishing links, impersonation calls, and unregulated lending apps.",
-      "This policy brief synthesises evidence from 420 SHG clusters and proposes integrating a mandatory 3-hour vernacular fraud-simulation module into district SHG onboarding calendars.",
+      "This policy brief synthesises evidence from 420 SHG clusters and proposes integrating a structured three-hour vernacular fraud-simulation module into district SHG onboarding calendars.",
       "It also recommends standardising grievance-redressal helpdesks at block resource centres in coordination with local banking correspondents.",
     ],
     keyTakeaways: [
       "Embed practical UPI and phishing drills directly into SHG onboarding.",
-      "Establish block-level non-commercial digital safety helpdesks.",
+      "Establish block-level, non-commercial digital safety helpdesks.",
       "Measure digital confidence alongside bank account activation metrics.",
     ],
     relatedInitiativeSlugs: ["women-empowerment", "financial-inclusion"],
@@ -987,65 +1184,191 @@ export const INSIGHTS: InsightItem[] = [
 
 export interface MediaItem {
   id: string;
+  slug: string;
   kind: "news" | "media" | "announcement" | "still" | "video" | "podcast";
   title: string;
   date: string;
   sourceOrFormat: string;
   summary: string;
+  body: string[];
+  relatedInitiativeSlug: string;
+  seo: CmsSeoFields;
 }
 
 export const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "med-1",
+    slug: "solar-learning-water-resilience-15-new-villages",
     kind: "news",
     title: "Trust Group Foundation Expands Solar Learning & Water Resilience to 15 New Villages",
     date: "12 December 2026",
     sourceOrFormat: "Press Release",
     summary:
-      "New multi-year community partnership approved by the Board of Trustees to strengthen schools and drinking water security.",
+      "A new multi-year community partnership has been approved by the Board of Trustees to strengthen schools and drinking water security.",
+    body: [
+      "Trust Group Foundation announced the expansion of its integrated Rural & Community Development and Education initiatives to 15 additional drought-prone villages across Maharashtra and Rajasthan.",
+      "The approved programme covers solar-powered drinking water kiosks, check-dam desilting with gram sabhas, and solar digital learning corners inside partner government primary schools.",
+      "Implementation will proceed alongside local CSR-1 partner NGOs and Village Water & Sanitation Committees over a 24-month cycle.",
+    ],
+    relatedInitiativeSlug: "rural-community-development",
+    seo: {
+      pageTitle: "Expansion to 15 New Villages — Press Release",
+      slug: "solar-learning-water-resilience-15-new-villages",
+      metaTitle: "Trust Group Foundation Expands Solar Learning & Water Projects to 15 Villages",
+      metaDescription:
+        "Press release announcing Trust Group Foundation's expansion of solar classrooms and village water resilience programmes across 15 new villages.",
+      focusKeyword: "Trust Group Foundation press release solar water villages",
+      imageAlt: "Solar water resilience project in rural India",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Communications",
+      publishedDate: "2026-12-12",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "med-2",
+    slug: "feature-grassroots-shgs-rural-financial-inclusion",
     kind: "media",
     title: "Feature: How Grassroots SHGs Are Driving Rural Financial Inclusion",
     date: "28 November 2026",
     sourceOrFormat: "National Social Sector Daily",
     summary:
       "Coverage spotlighting the Foundation's Sakhi financial educator network and its non-commercial community curriculum.",
+    body: [
+      "An editorial feature in National Social Sector Daily examined how embedded community educators are closing the trust gap in rural digital banking.",
+      "Highlighting Trust Group Foundation's Sakhi model across 760 camps, the report noted that product-neutral education helps households resist predatory lending and digital scams.",
+    ],
+    relatedInitiativeSlug: "financial-inclusion",
+    seo: {
+      pageTitle: "Media Feature: Rural Financial Inclusion",
+      slug: "feature-grassroots-shgs-rural-financial-inclusion",
+      metaTitle: "Media Coverage: How Grassroots SHGs Drive Rural Financial Inclusion",
+      metaDescription:
+        "Media spotlight on Trust Group Foundation's Sakhi community financial educators and non-commercial literacy curriculum.",
+      focusKeyword: "Sakhi financial educator media feature",
+      imageAlt: "Community educators conducting rural financial literacy camp",
+      schemaType: "Article",
+      authorName: "National Social Sector Daily",
+      publishedDate: "2026-11-28",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "med-3",
+    slug: "call-for-grassroots-ngo-partners-fy-2027-28",
     kind: "announcement",
     title: "Call for Grassroots NGO Implementation Partners — FY 2027–28",
     date: "01 December 2026",
     sourceOrFormat: "Official Announcement",
     summary:
       "Registered CSR-1 compliant non-profits working in education, preventive health, or watershed development are invited to submit proposals.",
+    body: [
+      "Trust Group Foundation invites Expressions of Interest from registered CSR-1 compliant Indian non-profit organisations with at least three years of audited community field experience.",
+      "Priority districts for FY 2027–28 include rural and tribal blocks across Maharashtra, Rajasthan, Odisha, Jharkhand, and Chhattisgarh.",
+      "Interested organisations may submit an initial concept brief through the General Enquiries form on the Contact Us page.",
+    ],
+    relatedInitiativeSlug: "education-learning",
+    seo: {
+      pageTitle: "Call for NGO Partners FY 2027–28",
+      slug: "call-for-grassroots-ngo-partners-fy-2027-28",
+      metaTitle: "Call for Grassroots NGO Implementation Partners FY 2027–28",
+      metaDescription:
+        "CSR-1 compliant NGOs working in education, healthcare, or rural development can apply to partner with Trust Group Foundation for FY 2027–28.",
+      focusKeyword: "CSR-1 NGO partnership call India 2027-28",
+      imageAlt: "Official partner announcement notice",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Partner Cell",
+      publishedDate: "2026-12-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "med-4",
+    slug: "photo-essay-monsoon-check-dam-marathwada",
     kind: "still",
     title: "Photo Essay: Monsoon Check-Dam Rejuvenation in Marathwada",
     date: "October 2026",
     sourceOrFormat: "Still Gallery • 18 Photographs",
     summary:
       "Visual documentation of community-led desilting and groundwater recharge before and after the monsoon.",
+    body: [
+      "This 18-frame photo essay chronicles village volunteers and engineers restoring traditional stone check-dams across Marathwada prior to the monsoon onset.",
+      "Follow-up photographs captured in October document full check-dam reservoirs supporting winter rabi irrigation and village drinking water wells.",
+    ],
+    relatedInitiativeSlug: "rural-community-development",
+    seo: {
+      pageTitle: "Photo Essay: Marathwada Watershed",
+      slug: "photo-essay-monsoon-check-dam-marathwada",
+      metaTitle: "Photo Essay: Monsoon Check-Dam Rejuvenation in Marathwada",
+      metaDescription:
+        "Field photography documenting community-led watershed restoration and groundwater recharge across Marathwada villages.",
+      focusKeyword: "Marathwada check-dam photo essay",
+      imageAlt: "Restored check-dam filled with rainwater in Marathwada",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Media Desk",
+      publishedDate: "2026-10-22",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "med-5",
+    slug: "documentary-voices-unnati-women-collective",
     kind: "video",
     title: "Documentary Short: Voices from the Unnati Women Collective",
     date: "September 2026",
     sourceOrFormat: "Video • 08:40 mins",
-    summary: "Short documentary profiling three rural women entrepreneurs building local supply chains.",
+    summary: "A short documentary profiling three rural women entrepreneurs building local supply chains.",
+    body: [
+      "Filmed in Nashik district, this eight-minute documentary follows three members of the Unnati Self-Help Group as they transition from irregular piece-rate tailoring to running a formal school-uniform enterprise.",
+      "Members discuss bookkeeping discipline, negotiating directly with local institutions, and mentoring new women cohorts.",
+    ],
+    relatedInitiativeSlug: "women-empowerment",
+    seo: {
+      pageTitle: "Documentary: Unnati Women Collective",
+      slug: "documentary-voices-unnati-women-collective",
+      metaTitle: "Documentary Short: Voices from the Unnati Women Collective",
+      metaDescription:
+        "Watch and read field notes from Trust Group Foundation's short documentary on rural women entrepreneurs in Nashik.",
+      focusKeyword: "Unnati women collective documentary",
+      imageAlt: "Women entrepreneurs featured in Unnati documentary",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Media Desk",
+      publishedDate: "2026-09-18",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
     id: "med-6",
+    slug: "podcast-ep-07-digital-literacy-first-time-users",
     kind: "podcast",
     title: "Podcast Ep. 07: Designing Trustworthy Digital Literacy for First-Time Users",
     date: "November 2026",
     sourceOrFormat: "Audio Podcast • 26 mins",
-    summary: "Conversation with field educators and behavioural researchers on simplifying digital safety.",
+    summary: "A conversation with field educators and behavioural researchers on simplifying digital safety.",
+    body: [
+      "In Episode 07 of the Foundation Field Podcast, Sakhi educators and behavioural researchers examine why fear-based warnings fail first-time smartphone users.",
+      "The discussion shares practical classroom scripts used across rural camps to build everyday confidence in checking transaction alerts and verifying callers.",
+    ],
+    relatedInitiativeSlug: "investment-awareness",
+    seo: {
+      pageTitle: "Podcast Ep. 07: Digital Literacy",
+      slug: "podcast-ep-07-digital-literacy-first-time-users",
+      metaTitle: "Podcast Ep. 07: Digital Literacy for First-Time Users | TGF",
+      metaDescription:
+        "Listen to Episode 07 of the Trust Group Foundation podcast on vernacular digital financial safety for rural and young learners.",
+      focusKeyword: "digital literacy first time users podcast India",
+      imageAlt: "Community financial educators discussing digital safety",
+      schemaType: "Article",
+      authorName: "Trust Group Foundation Media Desk",
+      publishedDate: "2026-11-05",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
 ];
 
@@ -1067,7 +1390,7 @@ export const TRUSTEES: TrusteeProfile[] = [
     name: "Nandini Deshpande",
     role: "Managing Trustee",
     credentials: "M.A. Social Work (TISS) • 22+ Years in Grassroots CSR",
-    bio: "Leads programme design, partner due diligence, and community-owned implementation across all 7 Foundation initiatives.",
+    bio: "Leads programme design, partner due diligence, and community-owned implementation across all seven Foundation initiatives.",
   },
   {
     name: "Raghavendra Iyer",
@@ -1084,49 +1407,129 @@ export const TRUSTEES: TrusteeProfile[] = [
 ];
 
 export interface DisclosureDocument {
+  slug: string;
   title: string;
   category: string;
   period: string;
   format: string;
   summary: string;
+  highlights: string[];
+  seo: CmsSeoFields;
 }
 
 export const DISCLOSURES: DisclosureDocument[] = [
   {
+    slug: "corporate-social-responsibility-csr-policy",
     title: "Corporate Social Responsibility (CSR) Policy",
     category: "Policy Framework",
     period: "Updated FY 2026–27",
     format: "PDF • 1.2 MB",
     summary:
       "Board-approved CSR charter outlining focus areas, Schedule VII alignment, partner selection, and monitoring.",
+    highlights: [
+      "Defines seven thematic social development pillars aligned with Schedule VII of the Companies Act, 2013.",
+      "Establishes strict separation between Foundation grants and any commercial business activities.",
+      "Details due diligence, conflict-of-interest checks, and milestone-based disbursement controls.",
+    ],
+    seo: {
+      pageTitle: "CSR Policy Charter",
+      slug: "corporate-social-responsibility-csr-policy",
+      metaTitle: "Corporate Social Responsibility (CSR) Policy | Trust Group Foundation",
+      metaDescription:
+        "Read Trust Group Foundation's CSR Policy governing focus areas, Schedule VII alignment, partner due diligence, and impact monitoring.",
+      focusKeyword: "Trust Group Foundation CSR Policy",
+      imageAlt: "CSR Policy Framework document",
+      schemaType: "WebPage",
+      authorName: "Trust Group Foundation Governance Committee",
+      publishedDate: "2026-04-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
+    slug: "audited-financial-statements-fy-2025-26",
     title: "Audited Financial Statements & Utilization Certificate",
     category: "Financial Disclosure",
     period: "FY 2025–26",
     format: "PDF • 2.4 MB",
     summary:
-      "Independently audited balance sheet, income & expenditure statement, and programme-wise fund utilisation.",
+      "Independently audited balance sheet, income and expenditure statement, and programme-wise fund utilisation.",
+    highlights: [
+      "Presents programme-wise allocation across education, financial literacy, livelihoods, health, and rural water projects.",
+      "Includes independent statutory auditor notes and administrative overhead ratios.",
+      "Signed final PDF statement pending official Foundation upload prior to public launch.",
+    ],
+    seo: {
+      pageTitle: "Audited Financial Statements FY 2025–26",
+      slug: "audited-financial-statements-fy-2025-26",
+      metaTitle: "Audited Financial Statements FY 2025–26 | Trust Group Foundation",
+      metaDescription:
+        "Summary of Trust Group Foundation's FY 2025–26 audited financial statements and programme-wise CSR fund utilisation.",
+      focusKeyword: "Trust Group Foundation audited financial statements",
+      imageAlt: "Audited Financial Statements FY 2025-26",
+      schemaType: "WebPage",
+      authorName: "Audit & Compliance Committee, TGF",
+      publishedDate: "2026-09-30",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
+    slug: "annual-csr-impact-assessment-form-csr-2",
     title: "Annual CSR Impact Assessment & Form CSR-2 Summary",
     category: "Statutory Compliance",
     period: "FY 2025–26",
     format: "PDF • 1.8 MB",
     summary: "Third-party impact assessment summary and statutory governance disclosures.",
+    highlights: [
+      "Summarises independent field evaluations across 42 operating districts.",
+      "Documents statutory CSR-1 / CSR-2 reporting alignment and board review dates.",
+      "Includes beneficiary feedback summaries and multi-year outcome indicators.",
+    ],
+    seo: {
+      pageTitle: "Annual CSR Impact Assessment & Form CSR-2",
+      slug: "annual-csr-impact-assessment-form-csr-2",
+      metaTitle: "Annual CSR Impact Assessment & Form CSR-2 Summary | TGF",
+      metaDescription:
+        "Third-party CSR impact assessment summary and Form CSR-2 statutory compliance overview for Trust Group Foundation.",
+      focusKeyword: "CSR impact assessment Form CSR-2 disclosure",
+      imageAlt: "Annual CSR Impact Assessment summary",
+      schemaType: "WebPage",
+      authorName: "Audit & Compliance Committee, TGF",
+      publishedDate: "2026-10-15",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
   {
+    slug: "whistleblower-safeguarding-ethical-conduct-policy",
     title: "Whistleblower, Safeguarding & Ethical Conduct Policy",
     category: "Governance Charter",
     period: "Effective 2026",
     format: "PDF • 840 KB",
     summary: "Zero-tolerance safeguarding policy protecting beneficiaries, staff, and community partners.",
+    highlights: [
+      "Establishes confidential reporting channels overseen directly by the Independent Audit Chair.",
+      "Covers child protection, workplace dignity, anti-bribery, and community safeguarding norms.",
+      "Applies to all Foundation trustees, staff, fellows, and grassroots implementation partners.",
+    ],
+    seo: {
+      pageTitle: "Whistleblower & Safeguarding Policy",
+      slug: "whistleblower-safeguarding-ethical-conduct-policy",
+      metaTitle: "Whistleblower, Safeguarding & Ethical Conduct Policy | TGF",
+      metaDescription:
+        "Read Trust Group Foundation's safeguarding, whistleblower protection, and ethical conduct framework for community programmes.",
+      focusKeyword: "NGO safeguarding whistleblower policy India",
+      imageAlt: "Whistleblower and Safeguarding Policy",
+      schemaType: "WebPage",
+      authorName: "Trust Group Foundation Governance Committee",
+      publishedDate: "2026-04-01",
+      updatedDate: "2026-12-30",
+      noIndex: false,
+    },
   },
 ];
 
-/**
- * GEO-optimised Institutional FAQs aligned with AI Answer Engine discovery.
- */
 export const GENERAL_FAQS = [
   {
     question: "What does Trust Group Foundation do?",
@@ -1141,12 +1544,12 @@ export const GENERAL_FAQS = [
   {
     question: "How does the Foundation support women empowerment in India?",
     answer:
-      "Through its Women Empowerment initiative across Maharashtra, Rajasthan, and Odisha, the Foundation delivers 12-week vocational and entrepreneurship bootcamps, Self-Help Group (SHG) leadership training, digital bookkeeping onboarding, seed toolkit grants, and 6 months of market-linkage mentorship.",
+      "Through its Women Empowerment initiative across Maharashtra, Rajasthan, and Odisha, the Foundation delivers 12-week vocational and entrepreneurship bootcamps, Self-Help Group (SHG) leadership training, digital bookkeeping onboarding, seed toolkit grants, and six months of market-linkage mentorship.",
   },
   {
     question: "Where does the Foundation conduct financial literacy programmes?",
     answer:
-      "Product-neutral financial literacy and digital fraud-awareness camps are conducted across gram panchayats and peri-urban settlements in Maharashtra, Madhya Pradesh, Uttar Pradesh, and Bihar, alongside college Investment Awareness seminars across 8 Indian states.",
+      "Product-neutral financial literacy and digital fraud-awareness camps are conducted across gram panchayats and peri-urban settlements in Maharashtra, Madhya Pradesh, Uttar Pradesh, and Bihar, alongside college Investment Awareness seminars across eight Indian states.",
   },
   {
     question: "How is the Foundation's social impact measured?",
@@ -1156,6 +1559,6 @@ export const GENERAL_FAQS = [
   {
     question: "How can organisations collaborate with the Foundation?",
     answer:
-      "CSR-1 compliant NGOs, government and aided schools, colleges, gram panchayats, and civic institutions can submit partnership, workshop, or implementation proposals through the General Enquiries form on the Contact Us page.",
+      "CSR-1 compliant NGOs, government and aided schools, colleges, gram panchayats, and civic institutions can submit partnership, workshop, or implementation proposals through the General Enquiries page.",
   },
 ];

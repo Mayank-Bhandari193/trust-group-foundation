@@ -1,17 +1,49 @@
 import type { MetadataRoute } from "next";
-import { INITIATIVES, INSIGHTS, SITE_CONFIG } from "@/data/foundation";
+import {
+  DISCLOSURES,
+  EVENTS,
+  INITIATIVES,
+  INSIGHTS,
+  MEDIA_ITEMS,
+  SITE_CONFIG,
+  STORIES,
+} from "@/data/foundation";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
+    "/about/story",
+    "/about/vision-mission",
+    "/about/leadership",
+    "/about/approach",
     "/initiatives",
     "/events",
+    "/events/upcoming",
+    "/events/highlights",
     "/impact",
+    "/impact/at-a-glance",
+    "/impact/stories-of-change",
+    "/impact/beneficiary-stories",
+    "/impact/reports",
     "/insights",
+    "/insights/publications",
+    "/insights/blogs",
+    "/insights/newsletter",
+    "/insights/policy",
     "/media",
+    "/media/news",
+    "/media/coverage",
+    "/media/announcements",
+    "/media/gallery",
     "/governance",
+    "/governance/csr-policy",
+    "/governance/trustees",
+    "/governance/disclosures",
     "/contact",
+    "/contact/enquiries",
+    "/contact/career",
+    "/contact/location",
   ];
 
   const defaultLastModified = new Date("2026-12-30");
@@ -32,6 +64,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const eventEntries: MetadataRoute.Sitemap = EVENTS.filter((item) => !item.seo.noIndex).map(
+    (item) => ({
+      url: `${SITE_CONFIG.url}/events/${item.slug}`,
+      lastModified: new Date(item.seo.updatedDate),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    })
+  );
+
+  const storyEntries: MetadataRoute.Sitemap = STORIES.filter((item) => !item.seo.noIndex).map(
+    (item) => ({
+      url: `${SITE_CONFIG.url}/impact/stories/${item.slug}`,
+      lastModified: new Date(item.seo.updatedDate),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    })
+  );
+
   const insightEntries: MetadataRoute.Sitemap = INSIGHTS.filter((item) => !item.seo.noIndex).map(
     (item) => ({
       url: `${SITE_CONFIG.url}/insights/${item.slug}`,
@@ -41,5 +91,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticEntries, ...initiativeEntries, ...insightEntries];
+  const mediaEntries: MetadataRoute.Sitemap = MEDIA_ITEMS.filter((item) => !item.seo.noIndex).map(
+    (item) => ({
+      url: `${SITE_CONFIG.url}/media/${item.slug}`,
+      lastModified: new Date(item.seo.updatedDate),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })
+  );
+
+  const disclosureEntries: MetadataRoute.Sitemap = DISCLOSURES.filter((item) => !item.seo.noIndex).map(
+    (item) => ({
+      url: `${SITE_CONFIG.url}/governance/disclosures/${item.slug}`,
+      lastModified: new Date(item.seo.updatedDate),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })
+  );
+
+  return [
+    ...staticEntries,
+    ...initiativeEntries,
+    ...eventEntries,
+    ...storyEntries,
+    ...insightEntries,
+    ...mediaEntries,
+    ...disclosureEntries,
+  ];
 }

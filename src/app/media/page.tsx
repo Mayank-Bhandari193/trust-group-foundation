@@ -1,64 +1,50 @@
-import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { MediaGallery } from "@/components/MediaGallery";
-import { buildPageMetadata } from "@/lib/seo";
+import { PageHeader } from "@/components/PageHeader";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Press / Media",
+  title: "Press / Media — Newsroom, Coverage & Multimedia Gallery",
   description:
-    "Latest news, press coverage, official announcements, and photo, video, and podcast galleries from Trust Group Foundation.",
+    "Browse Trust Group Foundation press releases, external media coverage, official announcements, still photos, videos, and podcasts.",
   path: "/media",
+  keywords: ["Trust Group Foundation media", "press releases NGO India", "CSR announcements"],
 });
 
 export default function MediaPage() {
   return (
     <>
-      <section className="bg-[#1b1b1b] text-white border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-xs text-[#b8b5ae] mb-3">
-                <Link href="/" className="hover:text-white">
-                  Home
-                </Link>
-                <span>/</span>
-                <span className="text-white">Press / Media</span>
-              </div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#e3d8c4]">
-                Press &amp; Media
-              </p>
-              <h1 className="mt-2 font-editorial text-3xl font-semibold sm:text-4xl">
-                Newsroom, Announcements &amp; Field Media
-              </h1>
-              <p className="mt-3 text-base text-[#cfccc5]">
-                Official press releases, external coverage, partner announcements, photo essays, documentaries, and podcasts.
-              </p>
-            </div>
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded border border-white/15">
-                <Image
-                  src="/images/rural-watershed.jpg"
-                  alt="Rural watershed photo essay"
-                  fill
-                  className="object-cover"
-                  sizes="25vw"
-                />
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded border border-white/15">
-                <Image
-                  src="/images/women-empowerment.jpg"
-                  alt="Unnati Women Collective documentary still"
-                  fill
-                  className="object-cover"
-                  sizes="25vw"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Press / Media", path: "/media" },
+        ])}
+      />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <PageHeader
+        eyebrow="Press & Media"
+        title="Newsroom, Announcements & Field Media"
+        description="Official press releases, external media features, partner announcements, still photo essays, documentaries, and podcasts."
+        breadcrumbs={[{ label: "Press / Media" }]}
+      />
+
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-wrap gap-3">
+          <Link href="/media/news" className="rounded-full border border-border-subtle bg-[#f8f5f0] px-4 py-1.5 text-xs font-semibold text-[#282828] hover:border-[#00b965]">
+            Latest News Page →
+          </Link>
+          <Link href="/media/coverage" className="rounded-full border border-border-subtle bg-[#f8f5f0] px-4 py-1.5 text-xs font-semibold text-[#282828] hover:border-[#00b965]">
+            Media Coverage Page →
+          </Link>
+          <Link href="/media/announcements" className="rounded-full border border-border-subtle bg-[#f8f5f0] px-4 py-1.5 text-xs font-semibold text-[#282828] hover:border-[#00b965]">
+            Announcements Page →
+          </Link>
+          <Link href="/media/gallery" className="rounded-full border border-border-subtle bg-[#f8f5f0] px-4 py-1.5 text-xs font-semibold text-[#282828] hover:border-[#00b965]">
+            Multimedia Gallery Page →
+          </Link>
+        </div>
+
         <MediaGallery />
       </div>
     </>

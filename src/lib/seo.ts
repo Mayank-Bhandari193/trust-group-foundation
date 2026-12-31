@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import {
   SITE_CONFIG,
+  type DisclosureDocument,
   type EventItem,
   type Initiative,
   type InsightItem,
+  type MediaItem,
+  type StoryItem,
 } from "@/data/foundation";
 
 /**
- * CMS-ready SEO & GEO metadata fields matching the Foundation Admin Dashboard spec.
+ * CMS-ready SEO and GEO metadata fields matching the Foundation Admin Dashboard specification.
  */
 export interface CmsSeoFields {
   pageTitle: string;
@@ -73,9 +76,6 @@ export function buildPageMetadata({
   };
 }
 
-/**
- * Organization / NGO JSON-LD schema for Search Engines & AI Answer Engines (GEO).
- */
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -204,7 +204,7 @@ export function buildEventSchema(event: EventItem) {
           },
           {
             "@type": "VirtualLocation",
-            url: `${SITE_CONFIG.url}/events`,
+            url: `${SITE_CONFIG.url}/events/${event.slug}`,
           },
         ]
       : {
@@ -220,5 +220,65 @@ export function buildEventSchema(event: EventItem) {
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
     },
+    url: `${SITE_CONFIG.url}/events/${event.slug}`,
+  };
+}
+
+export function buildMediaArticleSchema(item: MediaItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: item.seo.metaTitle || item.title,
+    description: item.seo.metaDescription || item.summary,
+    datePublished: item.seo.publishedDate,
+    dateModified: item.seo.updatedDate,
+    author: {
+      "@type": "Organization",
+      name: item.seo.authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    mainEntityOfPage: `${SITE_CONFIG.url}/media/${item.slug}`,
+  };
+}
+
+export function buildStoryArticleSchema(story: StoryItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: story.seo.metaTitle || story.headline,
+    description: story.seo.metaDescription || story.outcome,
+    datePublished: story.seo.publishedDate,
+    dateModified: story.seo.updatedDate,
+    author: {
+      "@type": "Organization",
+      name: story.seo.authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    mainEntityOfPage: `${SITE_CONFIG.url}/impact/stories/${story.slug}`,
+  };
+}
+
+export function buildDisclosureSchema(doc: DisclosureDocument) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "DigitalDocument",
+    name: doc.title,
+    description: doc.summary,
+    datePublished: doc.seo.publishedDate,
+    dateModified: doc.seo.updatedDate,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    url: `${SITE_CONFIG.url}/governance/disclosures/${doc.slug}`,
   };
 }

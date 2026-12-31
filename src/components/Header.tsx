@@ -14,21 +14,27 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle bg-white">
-      {/* Slim Utility Top Bar (Trust Group style) */}
-      <div className="bg-[#1b1b1b] text-[#e3d8c4] text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
-          <span>Trust Group Foundation • Social Development &amp; CSR Initiatives</span>
+      {/* Top Utility Bar (SKT Foundation style) */}
+      <div className="bg-[#202020] text-[#d9d9d9] text-xs">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#00b965] transition-colors">
+              {SITE_CONFIG.email}
+            </a>
+            <span className="hidden sm:inline text-white/25">|</span>
+            <span className="hidden sm:inline">{SITE_CONFIG.phone}</span>
+          </div>
           <div className="hidden sm:flex items-center gap-4">
-            <Link href="/governance#disclosures" className="hover:text-white transition-colors">
-              Disclosures
+            <Link href="/governance/disclosures" className="hover:text-[#00b965] transition-colors">
+              CSR Disclosures
             </Link>
-            <span className="text-white/30">|</span>
-            <Link href="/impact#reports" className="hover:text-white transition-colors">
+            <span className="text-white/25">|</span>
+            <Link href="/impact/reports" className="hover:text-[#00b965] transition-colors">
               Impact Reports
             </Link>
-            <span className="text-white/30">|</span>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
+            <span className="text-white/25">|</span>
+            <Link href="/contact/enquiries" className="text-[#ffd857] font-semibold hover:text-white transition-colors">
+              Partner With Us
             </Link>
           </div>
         </div>
@@ -36,22 +42,22 @@ export function Header() {
 
       {/* Main White Navigation Bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#856323] text-white font-editorial text-sm font-bold tracking-wider">
+        <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setMobileOpen(false)}>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00b965] text-white font-editorial text-sm font-bold">
             TGF
           </div>
           <div>
-            <span className="block font-editorial text-lg font-semibold leading-tight text-[#090909]">
+            <span className="block font-editorial text-lg font-bold leading-tight text-[#282828]">
               {SITE_CONFIG.name}
             </span>
-            <span className="block text-[11px] tracking-wide text-[#666666]">
-              India
+            <span className="block text-[11px] font-medium tracking-wide text-[#00b965]">
+              Social Development &amp; CSR
             </span>
           </div>
         </Link>
 
         {/* Desktop 8-Section Navigation */}
-        <nav aria-label="Main Website Navigation" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Main Website Navigation" className="hidden lg:flex items-center gap-0.5">
           {MAIN_NAVIGATION.map((item) => {
             const isActive =
               pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
@@ -66,10 +72,10 @@ export function Header() {
               >
                 <Link
                   href={item.href}
-                  className={`inline-flex items-center gap-1 border-b-2 px-2 py-2 text-[13px] whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center gap-1 border-b-2 px-2 py-2.5 text-[12px] xl:text-[13px] whitespace-nowrap transition-colors ${
                     isActive
-                      ? "border-[#856323] font-semibold text-[#856323]"
-                      : "border-transparent font-medium text-[#1b1b1b] hover:text-[#856323]"
+                      ? "border-[#00b965] font-semibold text-[#00b965]"
+                      : "border-transparent font-medium text-[#282828] hover:text-[#00b965]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -78,13 +84,17 @@ export function Header() {
 
                 {isOpen && (
                   <div className="absolute left-0 top-full w-64 pt-1 z-50">
-                    <div className="rounded border border-border-subtle bg-white py-1.5 shadow-md">
+                    <div className="rounded border border-border-subtle border-t-2 border-t-[#00b965] bg-white py-1.5 shadow-md">
                       {item.subItems.map((sub) => (
                         <Link
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setOpenDropdown(null)}
-                          className="block px-4 py-2 text-sm text-[#1b1b1b] hover:bg-[#f9f4ee] hover:text-[#856323] transition-colors"
+                          className={`block px-4 py-2 text-sm transition-colors ${
+                            pathname === sub.href
+                              ? "bg-[#f8f5f0] font-semibold text-[#00b965]"
+                              : "text-[#282828] hover:bg-[#f8f5f0] hover:text-[#00b965]"
+                          }`}
                         >
                           {sub.label}
                         </Link>
@@ -101,7 +111,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center rounded border border-border-subtle p-2 text-[#1b1b1b] hover:bg-[#f9f4ee]"
+          className="lg:hidden inline-flex items-center justify-center rounded border border-border-subtle p-2 text-[#282828] hover:border-[#00b965] hover:text-[#00b965]"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
         >
@@ -117,21 +127,21 @@ export function Header() {
         >
           <div className="space-y-3">
             {MAIN_NAVIGATION.map((item) => (
-              <div key={item.label} className="border-b border-border-subtle/70 pb-3 last:border-b-0">
+              <div key={item.label} className="border-b border-border-subtle pb-3 last:border-b-0">
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block font-semibold text-[#1b1b1b] hover:text-[#856323]"
+                  className="block font-semibold text-[#282828] hover:text-[#00b965]"
                 >
                   {item.label}
                 </Link>
-                <div className="mt-1.5 grid gap-1 pl-3 border-l border-[#856323]/40">
+                <div className="mt-1.5 grid gap-1 pl-3 border-l-2 border-[#00b965]/40">
                   {item.subItems.map((sub) => (
                     <Link
                       key={sub.href}
                       href={sub.href}
                       onClick={() => setMobileOpen(false)}
-                      className="text-sm text-[#555555] hover:text-[#856323] py-0.5"
+                      className="text-sm text-[#555555] hover:text-[#00b965] py-0.5"
                     >
                       {sub.label}
                     </Link>

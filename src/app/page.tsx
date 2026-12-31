@@ -23,6 +23,33 @@ export const metadata = buildPageMetadata({
   keywords: [HOME_SEO.focusKeyword, "Trust Group Foundation", "NGO India", "CSR Foundation India"],
 });
 
+const SKT_HIGHLIGHT_CARDS = [
+  {
+    slug: "women-empowerment",
+    title: "Women Empowerment",
+    description: "Vocational skills, SHG collectives, and market linkages across India.",
+    bg: "bg-[#f66262]",
+  },
+  {
+    slug: "financial-inclusion",
+    title: "Financial Literacy",
+    description: "Product-neutral household budgeting and digital safety workshops.",
+    bg: "bg-[#22c397]",
+  },
+  {
+    slug: "education-learning",
+    title: "Education & STEM",
+    description: "Foundational reading, solar learning corners, and girls' scholarships.",
+    bg: "bg-[#43b4f0]",
+  },
+  {
+    slug: "healthcare-awareness",
+    title: "Preventive Health",
+    description: "Community screening camps, maternal nutrition, and hygiene outreach.",
+    bg: "bg-[#e87b38]",
+  },
+];
+
 export default function HomePage() {
   const upcomingEvents = EVENTS.filter((e) => e.status === "upcoming");
 
@@ -30,71 +57,100 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(GENERAL_FAQS)} />
 
-      {/* Hero Banner (Trust Group corporate editorial style) */}
-      <section className="relative bg-[#1b1b1b] text-white">
+      {/* Hero Banner (SKT Foundation full-width hero style) */}
+      <section className="relative bg-[#282828] text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/hero-community.jpg"
             alt="Community leaders and educators collaborating at a Trust Group Foundation learning courtyard"
             fill
             priority
-            className="object-cover opacity-45"
+            className="object-cover opacity-40"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090909]/85 via-[#090909]/60 to-[#090909]/25" />
+          <div className="absolute inset-0 bg-[#202020]/60" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#e3d8c4]">
-              Trust Group Foundation
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28 text-center">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffd857]">
+              Trust Group Foundation • India
             </p>
-            <h1 className="mt-3 font-editorial text-3xl font-semibold leading-tight sm:text-5xl">
+            <h1 className="mt-3 font-editorial text-3xl font-bold leading-tight text-white sm:text-5xl">
               {HOME_SEO.h1}
             </h1>
-            <p className="mt-3 font-editorial text-lg text-[#e3d8c4] sm:text-xl">
+            <p className="mt-4 font-editorial text-lg text-[#f8f5f0] sm:text-xl">
               {HOME_SEO.secondaryTagline}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#e5e2dc]">
+            <p className="mt-4 text-base leading-relaxed text-[#e5e5e5]">
               {SITE_CONFIG.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/initiatives"
-                className="inline-flex items-center gap-2 rounded bg-[#856323] px-6 py-3 text-sm font-medium text-white hover:bg-[#6d501b] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#00b965] px-7 py-3 text-sm font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
               >
                 <span>Explore Our Initiatives</span>
                 <ArrowRightIcon />
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded border border-white/50 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#282828] transition-colors"
               >
-                <span>About Us</span>
+                <span>Read More About Us</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Impact Overview */}
-      <section aria-labelledby="impact-heading" className="border-b border-border-subtle bg-[#f9f4ee]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      {/* SKT 4-Colour Core Category Boxes */}
+      <section className="bg-[#f8f5f0] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="font-editorial text-3xl font-bold text-[#282828] skt-heading-line-center">
+              Browse Core Initiatives
+            </h2>
+            <p className="mt-3 text-sm text-[#555555]">
+              Select any focus area below to open its dedicated programme page.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SKT_HIGHLIGHT_CARDS.map((card) => (
+              <Link
+                key={card.slug}
+                href={`/initiatives/${card.slug}`}
+                className={`${card.bg} rounded-[3px] p-7 text-white block hover:opacity-95 transition-opacity`}
+              >
+                <h3 className="font-editorial text-2xl font-semibold">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/95">{card.description}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
+                  <span>View Programme</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Impact Dashboard Section */}
+      <section aria-labelledby="impact-heading" className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
-                Our Reach
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
+                Measurable Footprint
               </p>
-              <h2 id="impact-heading" className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+              <h2 id="impact-heading" className="mt-1 font-editorial text-3xl font-bold text-[#282828] skt-heading-line">
                 Impact at a Glance
               </h2>
             </div>
             <Link
               href="/impact"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#856323] hover:underline"
+              className="rounded-full bg-[#00b965] px-5 py-2 text-xs font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
             >
-              <span>View Impact Reports</span>
-              <ArrowRightIcon />
+              View Full Impact Reports →
             </Link>
           </div>
 
@@ -102,38 +158,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Core Initiatives */}
-      <section aria-labelledby="initiatives-heading" className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
-                Our Initiatives
-              </p>
-              <h2 id="initiatives-heading" className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
-                Community Development Programmes
-              </h2>
-              <p className="mt-2 text-sm text-[#555555]">
-                Dedicated programmes across seven focus areas serving urban and rural communities in India.
-              </p>
-            </div>
-            <Link
-              href="/initiatives"
-              className="inline-flex items-center gap-1.5 rounded border border-border-subtle px-4 py-2 text-sm font-medium text-[#1b1b1b] hover:border-[#856323] hover:text-[#856323]"
-            >
-              <span>All Initiatives</span>
-              <ArrowRightIcon />
-            </Link>
+      {/* All 7 Initiatives (SKT Causes Grid) */}
+      <section aria-labelledby="initiatives-heading" className="bg-[#f8f5f0] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 id="initiatives-heading" className="font-editorial text-3xl font-bold text-[#282828] skt-heading-line-center">
+              Our Social Development Initiatives
+            </h2>
+            <p className="mt-3 text-sm text-[#555555]">
+              Seven structured programmes designed for women empowerment, financial literacy, education, healthcare, rural resilience, and cultural heritage.
+            </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INITIATIVES.map((item) => (
               <article
                 key={item.slug}
-                className="flex flex-col justify-between overflow-hidden rounded-md border border-border-subtle bg-white"
+                className="flex flex-col justify-between overflow-hidden rounded border border-border-subtle bg-white"
               >
                 <div>
-                  <div className="relative aspect-[16/10] bg-[#f2f2ec]">
+                  <Link href={`/initiatives/${item.slug}`} className="block relative aspect-[16/10] bg-[#f2f2f2]">
                     <Image
                       src={item.image}
                       alt={item.imageAlt}
@@ -141,29 +185,29 @@ export default function HomePage() {
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                  </div>
-                  <div className="p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  </Link>
+                  <div className="p-6">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                       {item.category}
                     </p>
-                    <h3 className="mt-1.5 font-editorial text-xl font-semibold text-[#090909]">
-                      <Link href={`/initiatives/${item.slug}`} className="hover:text-[#856323]">
+                    <h3 className="mt-1.5 font-editorial text-xl font-bold text-[#282828]">
+                      <Link href={`/initiatives/${item.slug}`} className="hover:text-[#00b965]">
                         {item.title}
                       </Link>
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#555555]">{item.summary}</p>
-                    <p className="mt-3 text-xs text-[#444444]">
-                      <span className="font-semibold">Reach:</span> {item.beneficiariesAndOutcomes.reach}
+                    <p className="mt-2 text-sm leading-relaxed text-[#3f3f3f]">{item.summary}</p>
+                    <p className="mt-3 text-xs text-[#555555]">
+                      <strong className="text-[#282828]">Reach:</strong> {item.beneficiariesAndOutcomes.reach}
                     </p>
                   </div>
                 </div>
-                <div className="border-t border-border-subtle px-5 py-3.5">
+                <div className="border-t border-border-subtle px-6 py-4">
                   <Link
                     href={`/initiatives/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#856323] hover:underline"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#00b965] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
                   >
-                    <span>Read more</span>
-                    <ArrowRightIcon />
+                    <span>Read More</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </article>
@@ -172,49 +216,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Stories of Change */}
-      <section aria-labelledby="stories-heading" className="border-y border-border-subtle bg-[#eae8dc]/55">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* Stories & Testimonials */}
+      <section aria-labelledby="stories-heading" className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
-                Field Stories
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
+                Testimonials &amp; Field Stories
               </p>
-              <h2 id="stories-heading" className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+              <h2 id="stories-heading" className="mt-1 font-editorial text-3xl font-bold text-[#282828] skt-heading-line">
                 Stories of Change
               </h2>
             </div>
             <Link
-              href="/impact#stories-of-change"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#856323] hover:underline"
+              href="/impact/stories-of-change"
+              className="text-sm font-semibold text-[#00b965] hover:underline"
             >
-              <span>View All Stories</span>
-              <ArrowRightIcon />
+              View All Stories →
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {STORIES.slice(0, 2).map((story) => (
               <blockquote
                 key={story.id}
-                className="flex flex-col justify-between rounded-md border border-border-subtle bg-white p-6"
+                className="flex flex-col justify-between rounded border border-border-subtle bg-[#f8f5f0] p-6"
               >
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  <Link
+                    href={`/initiatives/${story.initiativeSlug}`}
+                    className="text-xs font-semibold uppercase tracking-wider text-[#00b965] hover:underline"
+                  >
                     {story.initiative}
-                  </span>
-                  <h3 className="mt-2 font-editorial text-xl font-semibold text-[#090909]">
-                    {story.headline}
+                  </Link>
+                  <h3 className="mt-2 font-editorial text-xl font-bold text-[#282828]">
+                    <Link href={`/impact/stories/${story.slug}`} className="hover:text-[#00b965]">
+                      {story.headline}
+                    </Link>
                   </h3>
-                  <p className="mt-3 text-sm italic leading-relaxed text-[#333333]">
+                  <p className="mt-3 text-sm italic leading-relaxed text-[#3f3f3f]">
                     &ldquo;{story.quote}&rdquo;
                   </p>
                 </div>
-                <footer className="mt-5 border-t border-border-subtle pt-4 text-xs text-[#555555]">
-                  <div className="font-semibold text-[#090909]">
-                    {story.name} — {story.location}
+                <footer className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs text-[#555555]">
+                  <div>
+                    <div className="font-semibold text-[#282828]">
+                      {story.name} — {story.location}
+                    </div>
+                    <div className="mt-0.5">{story.outcome}</div>
                   </div>
-                  <div className="mt-1">{story.outcome}</div>
+                  <Link href={`/impact/stories/${story.slug}`} className="font-semibold text-[#00b965] hover:underline">
+                    Read Story →
+                  </Link>
                 </footer>
               </blockquote>
             ))}
@@ -222,29 +275,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Upcoming Events & Insights */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Upcoming Events & Latest Insights */}
+      <section className="bg-[#f8f5f0] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+              <div className="flex items-center justify-between mb-6">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                     Events &amp; Activities
                   </p>
-                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#090909]">
-                    Upcoming Programmes
+                  <h2 className="mt-1 font-editorial text-2xl font-bold text-[#282828] skt-heading-line">
+                    Upcoming Events
                   </h2>
                 </div>
-                <Link href="/events" className="text-sm font-medium text-[#856323] hover:underline">
-                  View all →
+                <Link
+                  href="/events/upcoming"
+                  className="rounded-full bg-[#00b965] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
+                >
+                  VIEW ALL EVENTS
                 </Link>
               </div>
-              <div className="mt-5 divide-y divide-border-subtle border border-border-subtle rounded-md bg-white">
+              <div className="space-y-4">
                 {upcomingEvents.map((evt) => (
-                  <div key={evt.id} className="p-5">
+                  <article key={evt.id} className="rounded border border-border-subtle bg-white p-5">
                     <div className="flex flex-wrap items-center gap-4 text-xs text-[#555555]">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#856323]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#00b965]">
                         <CalendarIcon className="h-3.5 w-3.5" />
                         {evt.date}
                       </span>
@@ -253,42 +309,49 @@ export default function HomePage() {
                         {evt.location}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 font-editorial text-lg font-semibold text-[#090909]">{evt.title}</h3>
-                    <p className="mt-1 text-sm text-[#555555]">{evt.summary}</p>
-                  </div>
+                    <h3 className="mt-2 font-editorial text-lg font-bold text-[#282828]">
+                      <Link href={`/events/${evt.slug}`} className="hover:text-[#00b965]">
+                        {evt.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-sm text-[#3f3f3f]">{evt.summary}</p>
+                  </article>
                 ))}
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+              <div className="flex items-center justify-between mb-6">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                     Insights &amp; Reports
                   </p>
-                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#090909]">
-                    Publications &amp; Field Notes
+                  <h2 className="mt-1 font-editorial text-2xl font-bold text-[#282828] skt-heading-line">
+                    Publications &amp; Blogs
                   </h2>
                 </div>
-                <Link href="/insights" className="text-sm font-medium text-[#856323] hover:underline">
-                  All insights →
+                <Link
+                  href="/insights"
+                  className="rounded-full border border-[#282828] px-4 py-1.5 text-xs font-semibold text-[#282828] hover:bg-[#00b965] hover:border-[#00b965] hover:text-white transition-colors"
+                >
+                  ALL INSIGHTS
                 </Link>
               </div>
-              <div className="mt-5 divide-y divide-border-subtle border border-border-subtle rounded-md bg-white">
+              <div className="space-y-4">
                 {INSIGHTS.slice(0, 3).map((item) => (
-                  <article key={item.id} className="p-5">
+                  <article key={item.id} className="rounded border border-border-subtle bg-white p-5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="uppercase tracking-wider font-semibold text-[#856323]">
+                      <span className="uppercase tracking-wider font-semibold text-[#00b965]">
                         {item.kind}
                       </span>
                       <span className="text-[#555555]">{item.readTimeOrFormat}</span>
                     </div>
-                    <h3 className="mt-1.5 font-editorial text-lg font-semibold text-[#090909]">
-                      <Link href={`/insights/${item.slug}`} className="hover:text-[#856323]">
+                    <h3 className="mt-2 font-editorial text-lg font-bold text-[#282828]">
+                      <Link href={`/insights/${item.slug}`} className="hover:text-[#00b965]">
                         {item.title}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-sm text-[#555555]">{item.summary}</p>
+                    <p className="mt-1 text-sm text-[#3f3f3f]">{item.summary}</p>
                   </article>
                 ))}
               </div>
@@ -297,39 +360,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQs & Governance Strip */}
-      <section aria-labelledby="faq-heading" className="border-t border-border-subtle bg-[#f9f4ee]">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
-              Common Questions
-            </p>
-            <h2 id="faq-heading" className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+      {/* FAQs & Join / Contact Strip */}
+      <section aria-labelledby="faq-heading" className="bg-white py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 id="faq-heading" className="font-editorial text-3xl font-bold text-[#282828] skt-heading-line-center">
               Frequently Asked Questions
             </h2>
           </div>
 
           <FaqAccordion faqs={GENERAL_FAQS} />
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-md border border-border-subtle bg-white p-6 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded bg-[#282828] p-7 text-white sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-editorial text-xl font-semibold text-[#090909]">
-                Governance, Disclosures &amp; Partnerships
+              <h3 className="font-editorial text-xl font-bold">
+                Join Hands for Grassroots Impact
               </h3>
-              <p className="mt-1 text-sm text-[#555555]">
-                Read our CSR Policy, Board of Trustees profiles, and financial disclosures, or write to us for programme collaborations.
+              <p className="mt-1 text-sm text-[#d9d9d9]">
+                Explore our governance disclosures or submit a partnership, school workshop, or volunteer request.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/governance"
-                className="rounded border border-border-subtle px-4 py-2 text-sm font-medium text-[#1b1b1b] hover:border-[#856323] hover:text-[#856323]"
+                className="rounded-full border border-white/50 px-5 py-2 text-xs font-semibold text-white hover:bg-white hover:text-[#282828] transition-colors"
               >
                 Governance
               </Link>
               <Link
-                href="/contact"
-                className="rounded bg-[#856323] px-4 py-2 text-sm font-medium text-white hover:bg-[#6d501b]"
+                href="/contact/enquiries"
+                className="rounded-full bg-[#00b965] px-5 py-2 text-xs font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
               >
                 Contact Us
               </Link>

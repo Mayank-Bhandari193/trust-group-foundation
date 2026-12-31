@@ -74,19 +74,19 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4 text-xs text-[#666666]">
           <div className="flex flex-wrap gap-4">
             <span>
-              <strong className="text-[#090909]">Author:</strong> {insight.author}
+              <strong className="text-[#282828]">Author:</strong> {insight.author}
             </span>
             <span>
-              <strong className="text-[#090909]">Format:</strong> {insight.readTimeOrFormat}
+              <strong className="text-[#282828]">Format:</strong> {insight.readTimeOrFormat}
             </span>
           </div>
           <div className="flex flex-wrap gap-4">
             <span>
-              <strong className="text-[#090909]">Published:</strong>{" "}
+              <strong className="text-[#282828]">Published:</strong>{" "}
               <time dateTime={insight.seo.publishedDate}>{insight.seo.publishedDate}</time>
             </span>
             <span>
-              <strong className="text-[#090909]">Last Updated:</strong>{" "}
+              <strong className="text-[#282828]">Last Updated:</strong>{" "}
               <time dateTime={insight.seo.updatedDate}>{insight.seo.updatedDate}</time>
             </span>
           </div>
@@ -94,25 +94,25 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
 
         <div className="grid gap-10 lg:grid-cols-12">
           <article className="lg:col-span-8 space-y-8">
-            <div className="rounded-md border border-border-subtle bg-white p-6 sm:p-8 space-y-5">
-              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+            <div className="rounded border border-border-subtle bg-white p-6 sm:p-8 space-y-5">
+              <h2 className="font-editorial text-2xl font-bold text-[#282828] skt-heading-line">
                 Overview &amp; Field Findings
               </h2>
               {insight.body.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-relaxed text-[#333333]">
+                <p key={paragraph} className="text-base leading-relaxed text-[#3f3f3f]">
                   {paragraph}
                 </p>
               ))}
             </div>
 
-            <section className="rounded-md border border-border-subtle bg-white p-6">
-              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+            <section className="rounded border border-border-subtle bg-[#f8f5f0] p-6">
+              <h2 className="font-editorial text-2xl font-bold text-[#282828] skt-heading-line">
                 Key Takeaways
               </h2>
               <ul className="mt-4 space-y-3">
                 {insight.keyTakeaways.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-[#333333]">
-                    <CheckCircleIcon className="h-5 w-5 shrink-0 text-[#856323] mt-0.5" />
+                  <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-[#3f3f3f]">
+                    <CheckCircleIcon className="h-5 w-5 shrink-0 text-[#00b965] mt-0.5" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -121,19 +121,19 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
           </article>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-md border border-border-subtle bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#856323]">
+            <div className="rounded border border-border-subtle bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                 <FileTextIcon className="h-4 w-4" />
                 <span>Related Initiatives</span>
               </div>
               <ul className="mt-3 space-y-3">
                 {relatedInitiatives.map((init) => (
-                  <li key={init.slug} className="rounded border border-border-subtle p-3 hover:border-[#856323] transition-colors">
+                  <li key={init.slug} className="rounded border border-border-subtle p-3 hover:border-[#00b965] transition-colors">
                     <Link href={`/initiatives/${init.slug}`} className="block">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                         {init.category}
                       </div>
-                      <div className="mt-0.5 text-sm font-semibold text-[#090909] hover:text-[#856323]">
+                      <div className="mt-0.5 text-sm font-semibold text-[#282828] hover:text-[#00b965]">
                         {init.title}
                       </div>
                     </Link>
@@ -142,8 +142,8 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
               </ul>
             </div>
 
-            <div className="rounded-md border border-border-subtle bg-white p-5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+            <div className="rounded border border-border-subtle bg-white p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                 More from Insights
               </div>
               <ul className="mt-3 space-y-3">
@@ -151,7 +151,7 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
                   <li key={item.slug} className="border-b border-border-subtle pb-3 last:border-b-0 last:pb-0">
                     <Link
                       href={`/insights/${item.slug}`}
-                      className="text-sm font-semibold text-[#090909] hover:text-[#856323]"
+                      className="text-sm font-semibold text-[#282828] hover:text-[#00b965]"
                     >
                       {item.title}
                     </Link>
@@ -163,7 +163,7 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
               </ul>
               <Link
                 href="/insights"
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#856323] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#00b965] hover:underline"
               >
                 <span>Back to All Insights</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
