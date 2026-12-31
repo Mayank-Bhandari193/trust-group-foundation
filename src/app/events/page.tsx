@@ -110,6 +110,12 @@ export default function EventsPage() {
                 <div className="md:col-span-6">
                   <h3 className="font-editorial text-xl font-semibold text-brand-primary">{evt.title}</h3>
                   <p className="mt-2 text-sm text-[#394649]">{evt.summary}</p>
+                  <Link
+                    href={`/initiatives/${evt.relatedInitiativeSlug}`}
+                    className="mt-3 inline-block text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                  >
+                    Explore Related Initiative →
+                  </Link>
                 </div>
                 <div className="md:col-span-3 flex flex-col items-start md:items-end justify-center gap-2">
                   <p className="text-xs text-[#526063] md:text-right">{evt.registrationNote}</p>
@@ -156,6 +162,12 @@ export default function EventsPage() {
                   </div>
                   <h3 className="mt-2 font-editorial text-xl font-semibold text-brand-primary">{evt.title}</h3>
                   <p className="mt-2 text-sm text-[#394649]">{evt.summary}</p>
+                  <Link
+                    href={`/initiatives/${evt.relatedInitiativeSlug}`}
+                    className="mt-3 inline-block text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                  >
+                    Explore Related Initiative →
+                  </Link>
                 </div>
               </article>
             ))}

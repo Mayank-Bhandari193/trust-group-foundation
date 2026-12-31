@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ImpactDashboard } from "@/components/ImpactDashboard";
 import { StoriesExplorer } from "@/components/StoriesExplorer";
-import { IMPACT_DIMENSIONS, INSIGHTS } from "@/data/foundation";
+import { IMPACT_DIMENSIONS, INSIGHTS, SITE_CONFIG } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
 import { CheckCircleIcon, FileTextIcon } from "@/components/Icons";
 
@@ -86,18 +86,25 @@ export default function ImpactPage() {
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {reports.map((rep) => (
-              <div key={rep.id} className="flex items-start gap-4 rounded-xl border border-border-subtle bg-surface p-5">
+              <Link
+                key={rep.id}
+                href={`/insights/${rep.slug}`}
+                className="flex items-start gap-4 rounded-xl border border-border-subtle bg-surface p-5 hover:border-brand-primary/40 transition-colors"
+              >
                 <FileTextIcon className="h-6 w-6 shrink-0 text-brand-accent mt-1" />
                 <div>
                   <div className="text-xs font-semibold text-[#526063]">
                     {rep.readTimeOrFormat} • {rep.date}
                   </div>
-                  <h3 className="mt-1 font-editorial text-lg font-semibold text-brand-primary">{rep.title}</h3>
+                  <h3 className="mt-1 font-editorial text-lg font-semibold text-brand-primary hover:text-brand-accent">
+                    {rep.title}
+                  </h3>
                   <p className="mt-1.5 text-sm text-[#526063]">{rep.summary}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
+          <p className="mt-5 text-xs text-[#526063]">{SITE_CONFIG.verificationNotice}</p>
         </section>
       </div>
     </>

@@ -1,17 +1,29 @@
 import Link from "next/link";
 import { InsightsExplorer } from "@/components/InsightsExplorer";
-import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { INSIGHTS } from "@/data/foundation";
+import { buildBreadcrumbSchema, buildInsightArticleSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Insight — Publications, Blogs, Newsletters & Policy",
   description:
     "Read research publications, field blogs, quarterly newsletters, and policy recommendations from Trust Group Foundation.",
   path: "/insights",
+  keywords: ["Trust Group Foundation insights", "social impact reports India", "CSR policy briefs"],
 });
 
 export default function InsightsPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Insight", path: "/insights" },
+        ])}
+      />
+      {INSIGHTS.map((item) => (
+        <JsonLd key={item.id} data={buildInsightArticleSchema(item)} />
+      ))}
       {/* PAGE 5 STYLE: Editorial Journal & Research Masthead */}
       <section className="border-b-2 border-brand-primary bg-background">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { INSIGHTS, type InsightItem } from "@/data/foundation";
 import { FileTextIcon } from "./Icons";
@@ -33,13 +34,19 @@ export function InsightsExplorer() {
             Authored by {lead.author} • {lead.readTimeOrFormat}
           </p>
         </div>
-        <div className="lg:col-span-4 flex lg:justify-end">
+        <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+          <Link
+            href={`/insights/${lead.slug}`}
+            className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-primary hover:bg-surface-muted transition-colors"
+          >
+            Read Full Report →
+          </Link>
           <button
             type="button"
             onClick={() => setSelected(lead)}
-            className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-primary hover:bg-surface-muted transition-colors"
+            className="rounded-xl border border-white/30 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
           >
-            Read Executive Summary →
+            Quick Summary
           </button>
         </div>
       </article>
@@ -82,7 +89,9 @@ export function InsightsExplorer() {
                   <span className="text-[#526063]">• {item.date}</span>
                 </div>
                 <h3 className="mt-1.5 font-editorial text-xl font-semibold text-brand-primary">
-                  {item.title}
+                  <Link href={`/insights/${item.slug}`} className="hover:text-brand-accent transition-colors">
+                    {item.title}
+                  </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#394649]">{item.summary}</p>
               </div>
@@ -91,13 +100,21 @@ export function InsightsExplorer() {
               <span className="font-medium text-[#526063]">
                 {item.author} • {item.readTimeOrFormat}
               </span>
-              <button
-                type="button"
-                onClick={() => setSelected(item)}
-                className="font-semibold text-brand-primary hover:text-brand-accent"
-              >
-                Read Brief →
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelected(item)}
+                  className="font-medium text-[#526063] hover:text-brand-primary"
+                >
+                  Preview
+                </button>
+                <Link
+                  href={`/insights/${item.slug}`}
+                  className="font-semibold text-brand-primary hover:text-brand-accent"
+                >
+                  Read Article →
+                </Link>
+              </div>
             </div>
           </article>
         ))}

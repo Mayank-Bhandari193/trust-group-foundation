@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   EVENTS,
   GENERAL_FAQS,
+  HOME_SEO,
   INITIATIVES,
   INSIGHTS,
   SITE_CONFIG,
@@ -15,9 +16,11 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ArrowRightIcon, CalendarIcon, FileTextIcon, MapPinIcon, ShieldCheckIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
-  title: "Social Impact, Community Empowerment & Institutional Transparency",
-  description: SITE_CONFIG.description,
+  title: HOME_SEO.metaTitle,
+  description: HOME_SEO.metaDescription,
   path: "/",
+  absoluteTitle: true,
+  keywords: [HOME_SEO.focusKeyword, "Trust Group Foundation", "NGO India", "CSR Foundation India"],
 });
 
 export default function HomePage() {
@@ -40,10 +43,13 @@ export default function HomePage() {
                 <ShieldCheckIcon className="h-3.5 w-3.5" />
                 <span>Independent Social Development &amp; CSR Institution</span>
               </div>
-              <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
-                Building Resilient Communities Through Inclusion, Knowledge &amp; Dignity.
+              <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[52px]">
+                {HOME_SEO.h1}
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              <p className="mt-3 font-editorial text-lg font-medium text-brand-accent sm:text-xl">
+                {HOME_SEO.secondaryTagline}
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85">
                 {SITE_CONFIG.description}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
@@ -326,16 +332,20 @@ export default function HomePage() {
             </div>
             <div className="mt-6 space-y-4">
               {INSIGHTS.slice(0, 3).map((item) => (
-                <div key={item.id} className="rounded-xl border border-border-subtle bg-surface p-5 shadow-sm">
+                <article key={item.id} className="rounded-xl border border-border-subtle bg-surface p-5 shadow-sm">
                   <div className="flex items-center justify-between text-xs">
                     <span className="uppercase tracking-wider font-semibold text-brand-accent">
                       {item.kind}
                     </span>
                     <span className="text-[#526063]">{item.readTimeOrFormat}</span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-lg font-semibold text-brand-primary">{item.title}</h3>
+                  <h3 className="mt-2 font-editorial text-lg font-semibold text-brand-primary">
+                    <Link href={`/insights/${item.slug}`} className="hover:text-brand-accent transition-colors">
+                      {item.title}
+                    </Link>
+                  </h3>
                   <p className="mt-1.5 text-sm text-[#526063]">{item.summary}</p>
-                </div>
+                </article>
               ))}
             </div>
           </div>
