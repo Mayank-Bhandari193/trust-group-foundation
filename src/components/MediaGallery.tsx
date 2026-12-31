@@ -15,12 +15,6 @@ const FILTERS: { id: "all" | MediaItem["kind"]; label: string }[] = [
   { id: "podcast", label: "Podcasts" },
 ];
 
-const GALLERY_IMAGE_MAP: Record<string, string> = {
-  "med-4": "/images/rural-watershed.jpg",
-  "med-5": "/images/women-empowerment.jpg",
-  "med-6": "/images/hero-community.jpg",
-};
-
 export function MediaGallery({
   initialFilter = "all",
   hideFilterBar = false,
@@ -111,42 +105,39 @@ export function MediaGallery({
             Still Photos, Videos &amp; Podcasts
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {galleryItems.map((item) => {
-              const imgSrc = GALLERY_IMAGE_MAP[item.id] || "/images/hero-community.jpg";
-              return (
-                <article
-                  key={item.id}
-                  className="overflow-hidden rounded border border-border-subtle bg-white"
-                >
-                  <Link href={`/media/${item.slug}`} className="block relative aspect-video bg-[#f2f2f2]">
-                    <Image
-                      src={imgSrc}
-                      alt={item.seo.imageAlt || item.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className="p-5">
-                    <div className="text-xs font-semibold text-[#00b965]">
-                      {item.date} • {item.sourceOrFormat}
-                    </div>
-                    <h3 className="mt-1.5 font-editorial text-lg font-bold text-[#282828]">
-                      <Link href={`/media/${item.slug}`} className="hover:text-[#00b965]">
-                        {item.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-sm text-[#3f3f3f]">{item.summary}</p>
-                    <Link
-                      href={`/media/${item.slug}`}
-                      className="mt-4 inline-block text-xs font-semibold text-[#00b965] hover:underline"
-                    >
-                      Open {item.kind === "still" ? "Photo Essay" : item.kind === "video" ? "Video Notes" : "Podcast Notes"} →
-                    </Link>
+            {galleryItems.map((item) => (
+              <article
+                key={item.id}
+                className="overflow-hidden rounded border border-border-subtle bg-white"
+              >
+                <Link href={`/media/${item.slug}`} className="block relative aspect-video bg-[#f2f2f2]">
+                  <Image
+                    src={item.image}
+                    alt={item.seo.imageAlt || item.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </Link>
+                <div className="p-5">
+                  <div className="text-xs font-semibold text-[#00b965]">
+                    {item.date} • {item.sourceOrFormat}
                   </div>
-                </article>
-              );
-            })}
+                  <h3 className="mt-1.5 font-editorial text-lg font-bold text-[#282828]">
+                    <Link href={`/media/${item.slug}`} className="hover:text-[#00b965]">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-[#3f3f3f]">{item.summary}</p>
+                  <Link
+                    href={`/media/${item.slug}`}
+                    className="mt-4 inline-block text-xs font-semibold text-[#00b965] hover:underline"
+                  >
+                    Open {item.kind === "still" ? "Photo Essay" : item.kind === "video" ? "Video Notes" : "Podcast Notes"} →
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       )}

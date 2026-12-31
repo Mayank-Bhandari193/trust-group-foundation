@@ -6,15 +6,6 @@ import { buildBreadcrumbSchema, buildMediaArticleSchema, buildPageMetadata } fro
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 
-const MEDIA_IMAGE_MAP: Record<string, string> = {
-  "med-1": "/images/rural-watershed.jpg",
-  "med-2": "/images/hero-community.jpg",
-  "med-3": "/images/education-stem.jpg",
-  "med-4": "/images/rural-watershed.jpg",
-  "med-5": "/images/women-empowerment.jpg",
-  "med-6": "/images/hero-community.jpg",
-};
-
 export function generateStaticParams() {
   return MEDIA_ITEMS.map((item) => ({ slug: item.slug }));
 }
@@ -49,7 +40,6 @@ export default async function MediaDetailPage({ params }: PageProps<"/media/[slu
   }
 
   const initiative = INITIATIVES.find((i) => i.slug === item.relatedInitiativeSlug);
-  const imgSrc = MEDIA_IMAGE_MAP[item.id] || "/images/hero-community.jpg";
 
   return (
     <>
@@ -75,7 +65,7 @@ export default async function MediaDetailPage({ params }: PageProps<"/media/[slu
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
         <div className="relative aspect-[16/9] overflow-hidden rounded border border-border-subtle bg-[#f2f2f2]">
           <Image
-            src={imgSrc}
+            src={item.image}
             alt={item.seo.imageAlt || item.title}
             fill
             className="object-cover"

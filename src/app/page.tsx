@@ -6,11 +6,13 @@ import {
   HOME_SEO,
   INITIATIVES,
   INSIGHTS,
-  SITE_CONFIG,
   STORIES,
 } from "@/data/foundation";
+import { FIELD_GALLERY_SLIDES, HERO_SLIDES } from "@/data/gallery";
 import { buildFaqSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroSlider } from "@/components/HeroSlider";
+import { ImageSlider } from "@/components/ImageSlider";
 import { ImpactDashboard } from "@/components/ImpactDashboard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ArrowRightIcon, CalendarIcon, MapPinIcon } from "@/components/Icons";
@@ -57,52 +59,8 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(GENERAL_FAQS)} />
 
-      {/* Hero Banner (SKT Foundation full-width hero style) */}
-      <section className="relative bg-[#282828] text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-community.jpg"
-            alt="Community leaders and educators collaborating at a Trust Group Foundation learning courtyard"
-            fill
-            priority
-            className="object-cover opacity-40"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-[#202020]/60" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28 text-center">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffd857]">
-              Trust Group Foundation • India
-            </p>
-            <h1 className="mt-3 font-editorial text-3xl font-bold leading-tight text-white sm:text-5xl">
-              {HOME_SEO.h1}
-            </h1>
-            <p className="mt-4 font-editorial text-lg text-[#f8f5f0] sm:text-xl">
-              {HOME_SEO.secondaryTagline}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#e5e5e5]">
-              {SITE_CONFIG.description}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/initiatives"
-                className="inline-flex items-center gap-2 rounded-full bg-[#00b965] px-7 py-3 text-sm font-semibold text-white hover:bg-[#ffd857] hover:text-[#282828] transition-colors"
-              >
-                <span>Explore Our Initiatives</span>
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#282828] transition-colors"
-              >
-                <span>Read More About Us</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 5-Slide Interactive Hero Banner */}
+      <HeroSlider slides={HERO_SLIDES} />
 
       {/* SKT 4-Colour Core Category Boxes */}
       <section className="bg-[#f8f5f0] py-14">
@@ -158,7 +116,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* All 7 Initiatives (SKT Causes Grid) */}
+      {/* All 7 Initiatives */}
       <section aria-labelledby="initiatives-heading" className="bg-[#f8f5f0] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -216,6 +174,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Field Photography Slider */}
+      <section aria-labelledby="gallery-slider-heading" className="bg-white py-16 border-b border-border-subtle">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
+                Field Gallery
+              </p>
+              <h2 id="gallery-slider-heading" className="mt-1 font-editorial text-3xl font-bold text-[#282828] skt-heading-line">
+                Across Communities in India
+              </h2>
+            </div>
+            <Link href="/media/gallery" className="text-sm font-semibold text-[#00b965] hover:underline">
+              Open Full Gallery →
+            </Link>
+          </div>
+          <ImageSlider photos={FIELD_GALLERY_SLIDES} />
+        </div>
+      </section>
+
       {/* Stories & Testimonials */}
       <section aria-labelledby="stories-heading" className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -240,25 +218,36 @@ export default function HomePage() {
             {STORIES.slice(0, 2).map((story) => (
               <blockquote
                 key={story.id}
-                className="flex flex-col justify-between rounded border border-border-subtle bg-[#f8f5f0] p-6"
+                className="flex flex-col justify-between overflow-hidden rounded border border-border-subtle bg-[#f8f5f0]"
               >
                 <div>
-                  <Link
-                    href={`/initiatives/${story.initiativeSlug}`}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#00b965] hover:underline"
-                  >
-                    {story.initiative}
+                  <Link href={`/impact/stories/${story.slug}`} className="block relative aspect-[16/9] bg-[#eae8dc]">
+                    <Image
+                      src={story.image}
+                      alt={story.seo.imageAlt || story.headline}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
                   </Link>
-                  <h3 className="mt-2 font-editorial text-xl font-bold text-[#282828]">
-                    <Link href={`/impact/stories/${story.slug}`} className="hover:text-[#00b965]">
-                      {story.headline}
+                  <div className="p-6">
+                    <Link
+                      href={`/initiatives/${story.initiativeSlug}`}
+                      className="text-xs font-semibold uppercase tracking-wider text-[#00b965] hover:underline"
+                    >
+                      {story.initiative}
                     </Link>
-                  </h3>
-                  <p className="mt-3 text-sm italic leading-relaxed text-[#3f3f3f]">
-                    &ldquo;{story.quote}&rdquo;
-                  </p>
+                    <h3 className="mt-2 font-editorial text-xl font-bold text-[#282828]">
+                      <Link href={`/impact/stories/${story.slug}`} className="hover:text-[#00b965]">
+                        {story.headline}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 text-sm italic leading-relaxed text-[#3f3f3f]">
+                      &ldquo;{story.quote}&rdquo;
+                    </p>
+                  </div>
                 </div>
-                <footer className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs text-[#555555]">
+                <footer className="mx-6 mb-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs text-[#555555]">
                   <div>
                     <div className="font-semibold text-[#282828]">
                       {story.name} — {story.location}
@@ -298,23 +287,34 @@ export default function HomePage() {
               </div>
               <div className="space-y-4">
                 {upcomingEvents.map((evt) => (
-                  <article key={evt.id} className="rounded border border-border-subtle bg-white p-5">
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#555555]">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#00b965]">
-                        <CalendarIcon className="h-3.5 w-3.5" />
-                        {evt.date}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <MapPinIcon className="h-3.5 w-3.5" />
-                        {evt.location}
-                      </span>
+                  <article key={evt.id} className="grid sm:grid-cols-12 overflow-hidden rounded border border-border-subtle bg-white">
+                    <Link href={`/events/${evt.slug}`} className="relative sm:col-span-4 aspect-[16/10] sm:aspect-auto bg-[#f2f2f2]">
+                      <Image
+                        src={evt.image}
+                        alt={evt.seo.imageAlt || evt.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 200px"
+                      />
+                    </Link>
+                    <div className="sm:col-span-8 p-4">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#555555]">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#00b965]">
+                          <CalendarIcon className="h-3.5 w-3.5" />
+                          {evt.date}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPinIcon className="h-3.5 w-3.5" />
+                          {evt.location}
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 font-editorial text-lg font-bold text-[#282828]">
+                        <Link href={`/events/${evt.slug}`} className="hover:text-[#00b965]">
+                          {evt.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-xs text-[#3f3f3f]">{evt.summary}</p>
                     </div>
-                    <h3 className="mt-2 font-editorial text-lg font-bold text-[#282828]">
-                      <Link href={`/events/${evt.slug}`} className="hover:text-[#00b965]">
-                        {evt.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm text-[#3f3f3f]">{evt.summary}</p>
                   </article>
                 ))}
               </div>
@@ -339,19 +339,30 @@ export default function HomePage() {
               </div>
               <div className="space-y-4">
                 {INSIGHTS.slice(0, 3).map((item) => (
-                  <article key={item.id} className="rounded border border-border-subtle bg-white p-5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="uppercase tracking-wider font-semibold text-[#00b965]">
-                        {item.kind}
-                      </span>
-                      <span className="text-[#555555]">{item.readTimeOrFormat}</span>
+                  <article key={item.id} className="grid sm:grid-cols-12 overflow-hidden rounded border border-border-subtle bg-white">
+                    <Link href={`/insights/${item.slug}`} className="relative sm:col-span-4 aspect-[16/10] sm:aspect-auto bg-[#f2f2f2]">
+                      <Image
+                        src={item.image}
+                        alt={item.seo.imageAlt || item.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 200px"
+                      />
+                    </Link>
+                    <div className="sm:col-span-8 p-4">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="uppercase tracking-wider font-semibold text-[#00b965]">
+                          {item.kind}
+                        </span>
+                        <span className="text-[#555555]">{item.readTimeOrFormat}</span>
+                      </div>
+                      <h3 className="mt-1.5 font-editorial text-lg font-bold text-[#282828]">
+                        <Link href={`/insights/${item.slug}`} className="hover:text-[#00b965]">
+                          {item.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-xs text-[#3f3f3f]">{item.summary}</p>
                     </div>
-                    <h3 className="mt-2 font-editorial text-lg font-bold text-[#282828]">
-                      <Link href={`/insights/${item.slug}`} className="hover:text-[#00b965]">
-                        {item.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm text-[#3f3f3f]">{item.summary}</p>
                   </article>
                 ))}
               </div>

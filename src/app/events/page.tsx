@@ -14,11 +14,6 @@ export const metadata = buildPageMetadata({
   keywords: ["Trust Group Foundation events", "NGO events India", "community workshops"],
 });
 
-const PAST_EVENT_IMAGES: Record<string, string> = {
-  "evt-4": "/images/hero-community.jpg",
-  "evt-5": "/images/education-stem.jpg",
-};
-
 export default function EventsPage() {
   const upcoming = EVENTS.filter((e) => e.status === "upcoming");
   const past = EVENTS.filter((e) => e.status === "past");
@@ -71,28 +66,37 @@ export default function EventsPage() {
             {upcoming.map((evt) => (
               <article
                 key={evt.id}
-                className="grid gap-6 rounded border border-border-subtle bg-white p-6 md:grid-cols-12 md:items-center"
+                className="grid gap-6 rounded border border-border-subtle bg-white p-5 md:grid-cols-12 md:items-center"
               >
-                <div className="md:col-span-3 border-b md:border-b-0 md:border-r border-border-subtle pb-4 md:pb-0 md:pr-6">
+                <Link href={`/events/${evt.slug}`} className="relative md:col-span-3 aspect-[16/10] overflow-hidden rounded bg-[#f2f2f2]">
+                  <Image
+                    src={evt.image}
+                    alt={evt.seo.imageAlt || evt.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                  />
+                </Link>
+                <div className="md:col-span-6">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#00b965]">
                     {evt.category}
                   </span>
-                  <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-[#282828]">
-                    <CalendarIcon className="h-4 w-4 text-[#00b965]" />
-                    <span>{evt.date}</span>
+                  <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-[#555555]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#282828]">
+                      <CalendarIcon className="h-3.5 w-3.5 text-[#00b965]" />
+                      {evt.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPinIcon className="h-3.5 w-3.5" />
+                      {evt.location}
+                    </span>
                   </div>
-                  <div className="mt-1.5 flex items-center gap-2 text-xs text-[#555555]">
-                    <MapPinIcon className="h-4 w-4" />
-                    <span>{evt.location}</span>
-                  </div>
-                </div>
-                <div className="md:col-span-6">
-                  <h3 className="font-editorial text-xl font-bold text-[#282828]">
+                  <h3 className="mt-1.5 font-editorial text-xl font-bold text-[#282828]">
                     <Link href={`/events/${evt.slug}`} className="hover:text-[#00b965]">
                       {evt.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-sm text-[#3f3f3f]">{evt.summary}</p>
+                  <p className="mt-1.5 text-sm text-[#3f3f3f]">{evt.summary}</p>
                 </div>
                 <div className="md:col-span-3 flex flex-col items-start md:items-end gap-2">
                   <Link
@@ -124,7 +128,7 @@ export default function EventsPage() {
               >
                 <Link href={`/events/${evt.slug}`} className="block relative aspect-video bg-[#f2f2f2]">
                   <Image
-                    src={PAST_EVENT_IMAGES[evt.id] || "/images/hero-community.jpg"}
+                    src={evt.image}
                     alt={evt.seo.imageAlt || evt.title}
                     fill
                     className="object-cover"

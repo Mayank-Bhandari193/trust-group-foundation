@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EVENTS, INITIATIVES } from "@/data/foundation";
@@ -63,6 +64,16 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
       />
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+        <div className="relative aspect-[16/8] overflow-hidden rounded border border-border-subtle bg-[#f2f2f2]">
+          <Image
+            src={event.image}
+            alt={event.seo.imageAlt || event.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 85vw"
+          />
+        </div>
+
         <div className="flex flex-wrap items-center gap-6 rounded border border-border-subtle bg-[#f8f5f0] p-5 text-sm">
           <span className="inline-flex items-center gap-2 font-semibold text-[#282828]">
             <CalendarIcon className="h-4 w-4 text-[#00b965]" />

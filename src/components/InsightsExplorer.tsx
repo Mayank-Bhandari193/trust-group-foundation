@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { INSIGHTS, type InsightItem } from "@/data/foundation";
@@ -76,26 +77,37 @@ export function InsightsExplorer({
         {items.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col justify-between rounded border border-border-subtle bg-white p-6"
+            className="flex flex-col justify-between overflow-hidden rounded border border-border-subtle bg-white"
           >
-            <div className="flex items-start gap-4">
-              <div className="rounded bg-[#f8f5f0] p-2.5 text-[#00b965]">
-                <FileTextIcon className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00b965]">
-                  <span>{item.kind}</span>
-                  <span className="text-[#666666]">• {item.date}</span>
+            <div>
+              <Link href={`/insights/${item.slug}`} className="block relative aspect-[16/9] bg-[#f2f2f2]">
+                <Image
+                  src={item.image}
+                  alt={item.seo.imageAlt || item.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </Link>
+              <div className="p-6 pb-4 flex items-start gap-3">
+                <div className="rounded bg-[#f8f5f0] p-2 text-[#00b965] shrink-0">
+                  <FileTextIcon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-1.5 font-editorial text-xl font-bold text-[#282828]">
-                  <Link href={`/insights/${item.slug}`} className="hover:text-[#00b965] transition-colors">
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#3f3f3f]">{item.summary}</p>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00b965]">
+                    <span>{item.kind}</span>
+                    <span className="text-[#666666]">• {item.date}</span>
+                  </div>
+                  <h3 className="mt-1.5 font-editorial text-xl font-bold text-[#282828]">
+                    <Link href={`/insights/${item.slug}`} className="hover:text-[#00b965] transition-colors">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#3f3f3f]">{item.summary}</p>
+                </div>
               </div>
             </div>
-            <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4 text-xs">
+            <div className="mx-6 mb-5 flex items-center justify-between border-t border-border-subtle pt-4 text-xs">
               <span className="text-[#666666]">
                 {item.author} • {item.readTimeOrFormat}
               </span>

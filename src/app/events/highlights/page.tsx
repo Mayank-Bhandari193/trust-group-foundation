@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ImageSlider } from "@/components/ImageSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { EVENTS } from "@/data/foundation";
@@ -13,13 +14,15 @@ export const metadata = buildPageMetadata({
   keywords: ["event highlights Trust Group Foundation", "STEM olympiad Udaipur", "Annual Impact Conclave"],
 });
 
-const PAST_EVENT_IMAGES: Record<string, string> = {
-  "evt-4": "/images/hero-community.jpg",
-  "evt-5": "/images/education-stem.jpg",
-};
-
 export default function EventHighlightsPage() {
   const past = EVENTS.filter((e) => e.status === "past");
+  const sliderPhotos = EVENTS.map((e) => ({
+    src: e.image,
+    alt: e.seo.imageAlt || e.title,
+    caption: `${e.title} — ${e.date} (${e.location})`,
+    category: e.category,
+    href: `/events/${e.slug}`,
+  }));
 
   return (
     <>
@@ -44,13 +47,15 @@ export default function EventHighlightsPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+        <ImageSlider photos={sliderPhotos} title="Event Photo Highlights Slider" />
+
         <div className="grid gap-6 md:grid-cols-2">
           {past.map((evt) => (
             <article key={evt.id} className="overflow-hidden rounded border border-border-subtle bg-white">
               <Link href={`/events/${evt.slug}`} className="block relative aspect-video bg-[#f2f2f2]">
                 <Image
-                  src={PAST_EVENT_IMAGES[evt.id] || "/images/hero-community.jpg"}
+                  src={evt.image}
                   alt={evt.seo.imageAlt || evt.title}
                   fill
                   className="object-cover"

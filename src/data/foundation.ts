@@ -153,7 +153,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Women Empowerment",
     shortTitle: "Women Empowerment",
     category: "Livelihoods & Leadership",
-    image: "/images/women-empowerment.jpg",
+    image: "/images/init-women-1.jpg",
     imageAlt:
       "Rural women Self-Help Group artisans collaborating on handloom textiles and enterprise bookkeeping in India",
     summary:
@@ -238,7 +238,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Financial Inclusion & Financial Literacy",
     shortTitle: "Financial Inclusion",
     category: "Economic Resilience",
-    image: "/images/hero-community.jpg",
+    image: "/images/init-finance-1.jpg",
     imageAlt:
       "Community Sakhi financial educators conducting a vernacular household budgeting workshop in rural India",
     summary:
@@ -318,7 +318,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Investment Awareness",
     shortTitle: "Investment Awareness",
     category: "Citizen Education",
-    image: "/images/hero-community.jpg",
+    image: "/images/init-invest-1.jpg",
     imageAlt:
       "Educators and young earners reviewing goal-based financial planning and scam-awareness workbooks",
     summary:
@@ -384,7 +384,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Education & Learning",
     shortTitle: "Education & Learning",
     category: "Foundational Learning",
-    image: "/images/education-stem.jpg",
+    image: "/images/init-edu-2.jpg",
     imageAlt:
       "Government school students in India exploring hands-on STEM science kits and multilingual library books",
     summary:
@@ -459,7 +459,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Healthcare & Health Services Awareness",
     shortTitle: "Healthcare Awareness",
     category: "Preventive Health",
-    image: "/images/hero-community.jpg",
+    image: "/images/init-health-1.jpg",
     imageAlt:
       "Community ASHA health workers and women volunteers preparing a rural preventive health screening camp",
     summary:
@@ -525,7 +525,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Rural & Community Development",
     shortTitle: "Rural Development",
     category: "Water & Resilience",
-    image: "/images/rural-watershed.jpg",
+    image: "/images/init-rural-1.jpg",
     imageAlt:
       "Restored stone check-dam and solar-powered community drinking water kiosk in a drought-prone Indian village",
     summary:
@@ -600,7 +600,7 @@ export const INITIATIVES: Initiative[] = [
     title: "Cultural Preservation & Other Initiatives",
     shortTitle: "Cultural Preservation",
     category: "Heritage & Arts",
-    image: "/images/women-empowerment.jpg",
+    image: "/images/init-culture-1.jpg",
     imageAlt:
       "Traditional Indian handloom weavers and master artisans training young craft apprentices",
     summary:
@@ -672,6 +672,7 @@ export interface EventItem {
   location: string;
   status: "upcoming" | "past";
   category: string;
+  image: string;
   relatedInitiativeSlug: string;
   summary: string;
   registrationNote: string;
@@ -690,6 +691,7 @@ export const EVENTS: EventItem[] = [
     location: "Mumbai & Live Stream",
     status: "upcoming",
     category: "Policy & Dialogue",
+    image: "/images/event-1.jpg",
     relatedInitiativeSlug: "financial-inclusion",
     summary:
       "Bringing together state livelihood missions, civil society leaders, and researchers to share field learnings on household financial safety.",
@@ -727,6 +729,7 @@ export const EVENTS: EventItem[] = [
     location: "Pune, Maharashtra",
     status: "upcoming",
     category: "Women Empowerment",
+    image: "/images/event-2.jpg",
     relatedInitiativeSlug: "women-empowerment",
     summary:
       "An International Women's Day regional showcase featuring 85 women-led micro-enterprises, craft demonstrations, and buyer-seller meets.",
@@ -764,6 +767,7 @@ export const EVENTS: EventItem[] = [
     location: "Palghar District, Maharashtra",
     status: "upcoming",
     category: "Healthcare Awareness",
+    image: "/images/event-3.jpg",
     relatedInitiativeSlug: "healthcare-awareness",
     summary:
       "A multi-specialty screening camp organised in partnership with district health officials covering maternal nutrition, vision, and anaemia checks.",
@@ -801,6 +805,7 @@ export const EVENTS: EventItem[] = [
     location: "New Delhi",
     status: "past",
     category: "Annual Conclave",
+    image: "/images/event-4.jpg",
     relatedInitiativeSlug: "rural-community-development",
     summary:
       "Presented audited programme outcomes across 42 districts, honoured 15 community changemakers, and published the Annual Impact Report.",
@@ -838,6 +843,7 @@ export const EVENTS: EventItem[] = [
     location: "Udaipur, Rajasthan",
     status: "past",
     category: "Education & Learning",
+    image: "/images/event-5.jpg",
     relatedInitiativeSlug: "education-learning",
     summary:
       "Over 1,200 government school students showcased low-cost science innovations and foundational numeracy projects.",
@@ -876,6 +882,7 @@ export interface StoryItem {
   location: string;
   initiative: string;
   initiativeSlug: string;
+  image: string;
   headline: string;
   quote: string;
   outcome: string;
@@ -892,6 +899,7 @@ export const STORIES: StoryItem[] = [
     location: "Nashik, Maharashtra",
     initiative: "Women Empowerment",
     initiativeSlug: "women-empowerment",
+    image: "/images/story-1.jpg",
     headline: "From Home-Based Tailoring to a 24-Woman Apparel Collective",
     quote:
       "The enterprise training helped us standardise our sizing, keep clean accounts, and supply school uniforms directly to six local schools.",
@@ -924,6 +932,7 @@ export const STORIES: StoryItem[] = [
     location: "Alwar, Rajasthan",
     initiative: "Financial Inclusion & Financial Literacy",
     initiativeSlug: "financial-inclusion",
+    image: "/images/story-2.jpg",
     headline: "Protecting Harvest Earnings Through Formal Savings & Fraud Literacy",
     quote:
       "After attending the village camp, I stopped relying on high-interest informal loans and learned how to spot fake payment links.",
@@ -956,6 +965,7 @@ export const STORIES: StoryItem[] = [
     location: "Palghar, Maharashtra",
     initiative: "Education & Learning",
     initiativeSlug: "education-learning",
+    image: "/images/story-3.jpg",
     headline: "Solar Reading Corners Transform Attendance in Tribal Hamlets",
     quote:
       "Children who once hesitated to read aloud now lead weekly storytelling circles and science experiments.",
@@ -988,6 +998,7 @@ export const STORIES: StoryItem[] = [
     location: "Puri, Odisha",
     initiative: "Cultural Preservation & Other Initiatives",
     initiativeSlug: "cultural-preservation",
+    image: "/images/story-4.jpg",
     headline: "Preserving Pattachitra Craft for the Next Generation",
     quote:
       "The artisan fellowship gave our youth a dignified stipend so they could learn traditional natural-dye painting without migrating.",
@@ -1021,6 +1032,7 @@ export interface InsightItem {
   title: string;
   date: string;
   author: string;
+  image: string;
   summary: string;
   readTimeOrFormat: string;
   body: string[];
@@ -1037,6 +1049,7 @@ export const INSIGHTS: InsightItem[] = [
     title: "Social Impact Report India 2025–26: Outcomes Across 42 Districts",
     date: "November 2026",
     author: "Impact & Monitoring Team, TGF",
+    image: "/images/insight-1.jpg",
     summary:
       "A comprehensive review of social outcomes, beneficiary demographics, audited CSR deployment, and third-party programme evaluations across nine Indian states.",
     readTimeOrFormat: "PDF Report • 48 Pages",
@@ -1079,6 +1092,7 @@ export const INSIGHTS: InsightItem[] = [
     title: "How Vernacular Visual Storytelling Improves Rural Financial Literacy in India",
     date: "December 2026",
     author: "Meera Nair, Head of Programmes",
+    image: "/images/insight-2.jpg",
     summary:
       "Field observations from 760 community camps showing how local-language roleplay builds lasting household savings and digital payment safety habits.",
     readTimeOrFormat: "6 min read",
@@ -1115,6 +1129,7 @@ export const INSIGHTS: InsightItem[] = [
     title: "Quarterly Impact Dispatch Q3 2026: Watersheds, STEM Labs & Health Camps",
     date: "October 2026",
     author: "TGF Editorial Desk",
+    image: "/images/insight-3.jpg",
     summary:
       "Highlights from monsoon watershed restoration in Marathwada, new solar STEM labs in Jharkhand, and winter preventive health camps.",
     readTimeOrFormat: "Newsletter • Issue #14",
@@ -1151,6 +1166,7 @@ export const INSIGHTS: InsightItem[] = [
     title: "Policy Brief: Digital Financial Safety & Fraud Literacy for Rural Women SHGs",
     date: "September 2026",
     author: "TGF Policy & Research Cell",
+    image: "/images/insight-4.jpg",
     summary:
       "Actionable recommendations for state livelihood missions and district administration on integrating practical cyber-financial safety into SHG onboarding.",
     readTimeOrFormat: "Policy Paper • 18 Pages",
@@ -1189,6 +1205,7 @@ export interface MediaItem {
   title: string;
   date: string;
   sourceOrFormat: string;
+  image: string;
   summary: string;
   body: string[];
   relatedInitiativeSlug: string;
@@ -1203,6 +1220,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Trust Group Foundation Expands Solar Learning & Water Resilience to 15 New Villages",
     date: "12 December 2026",
     sourceOrFormat: "Press Release",
+    image: "/images/media-1.jpg",
     summary:
       "A new multi-year community partnership has been approved by the Board of Trustees to strengthen schools and drinking water security.",
     body: [
@@ -1233,6 +1251,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Feature: How Grassroots SHGs Are Driving Rural Financial Inclusion",
     date: "28 November 2026",
     sourceOrFormat: "National Social Sector Daily",
+    image: "/images/media-2.jpg",
     summary:
       "Coverage spotlighting the Foundation's Sakhi financial educator network and its non-commercial community curriculum.",
     body: [
@@ -1262,6 +1281,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Call for Grassroots NGO Implementation Partners — FY 2027–28",
     date: "01 December 2026",
     sourceOrFormat: "Official Announcement",
+    image: "/images/media-3.jpg",
     summary:
       "Registered CSR-1 compliant non-profits working in education, preventive health, or watershed development are invited to submit proposals.",
     body: [
@@ -1292,6 +1312,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Photo Essay: Monsoon Check-Dam Rejuvenation in Marathwada",
     date: "October 2026",
     sourceOrFormat: "Still Gallery • 18 Photographs",
+    image: "/images/media-4.jpg",
     summary:
       "Visual documentation of community-led desilting and groundwater recharge before and after the monsoon.",
     body: [
@@ -1321,6 +1342,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Documentary Short: Voices from the Unnati Women Collective",
     date: "September 2026",
     sourceOrFormat: "Video • 08:40 mins",
+    image: "/images/media-5.jpg",
     summary: "A short documentary profiling three rural women entrepreneurs building local supply chains.",
     body: [
       "Filmed in Nashik district, this eight-minute documentary follows three members of the Unnati Self-Help Group as they transition from irregular piece-rate tailoring to running a formal school-uniform enterprise.",
@@ -1349,6 +1371,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
     title: "Podcast Ep. 07: Designing Trustworthy Digital Literacy for First-Time Users",
     date: "November 2026",
     sourceOrFormat: "Audio Podcast • 26 mins",
+    image: "/images/media-6.jpg",
     summary: "A conversation with field educators and behavioural researchers on simplifying digital safety.",
     body: [
       "In Episode 07 of the Foundation Field Podcast, Sakhi educators and behavioural researchers examine why fear-based warnings fail first-time smartphone users.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INITIATIVES, INSIGHTS } from "@/data/foundation";
@@ -94,6 +95,16 @@ export default async function InsightDetailPage({ params }: PageProps<"/insights
 
         <div className="grid gap-10 lg:grid-cols-12">
           <article className="lg:col-span-8 space-y-8">
+            <div className="relative aspect-[16/9] overflow-hidden rounded border border-border-subtle bg-[#f2f2f2]">
+              <Image
+                src={insight.image}
+                alt={insight.seo.imageAlt || insight.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+              />
+            </div>
+
             <div className="rounded border border-border-subtle bg-white p-6 sm:p-8 space-y-5">
               <h2 className="font-editorial text-2xl font-bold text-[#282828] skt-heading-line">
                 Overview &amp; Field Findings

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EVENTS, INITIATIVES, INSIGHTS } from "@/data/foundation";
+import { INITIATIVE_GALLERIES } from "@/data/gallery";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -11,6 +12,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { ImageSlider } from "@/components/ImageSlider";
 import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, FileTextIcon, MapPinIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -50,6 +52,9 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
     initiative.relatedInsightSlugs.includes(ins.slug)
   );
   const relatedEvents = EVENTS.filter((evt) => evt.relatedInitiativeSlug === initiative.slug);
+  const galleryPhotos = INITIATIVE_GALLERIES[initiative.slug] ?? [
+    { src: initiative.image, alt: initiative.imageAlt, caption: initiative.mediaCaption },
+  ];
 
   return (
     <>
@@ -151,6 +156,10 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section className="rounded border border-border-subtle bg-white p-6">
+              <ImageSlider photos={galleryPhotos} title="Field Documentation Gallery" />
             </section>
 
             <section className="space-y-4">

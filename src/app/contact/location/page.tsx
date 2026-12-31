@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE_CONFIG } from "@/data/foundation";
@@ -35,11 +36,21 @@ export default function LocationPage() {
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded border border-border-subtle bg-white p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00b965]">
-              <MapPinIcon className="h-4 w-4" />
-              <span>Registered Office</span>
+          <div className="overflow-hidden rounded border border-border-subtle bg-white">
+            <div className="relative aspect-[16/9] bg-[#f2f2f2]">
+              <Image
+                src="/images/about-1.jpg"
+                alt="Bandra Kurla Complex skyline in Mumbai, Maharashtra"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
             </div>
+            <div className="p-6">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00b965]">
+                <MapPinIcon className="h-4 w-4" />
+                <span>Registered Office</span>
+              </div>
             <address className="mt-3 not-italic text-sm leading-relaxed text-[#3f3f3f]">
               <strong className="text-[#282828]">{SITE_CONFIG.name}</strong>
               <br />
@@ -65,6 +76,7 @@ export default function LocationPage() {
               <p>
                 <strong>Phone:</strong> {SITE_CONFIG.phone}
               </p>
+            </div>
             </div>
           </div>
 

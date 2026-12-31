@@ -1,7 +1,9 @@
+import { ImageSlider } from "@/components/ImageSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { MediaGallery } from "@/components/MediaGallery";
 import { PageHeader } from "@/components/PageHeader";
 import { MEDIA_ITEMS } from "@/data/foundation";
+import { FIELD_GALLERY_SLIDES } from "@/data/gallery";
 import { buildBreadcrumbSchema, buildMediaArticleSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -39,7 +41,8 @@ export default function MediaGalleryPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+        <ImageSlider photos={FIELD_GALLERY_SLIDES} title="Field Photography Slider" />
         <MediaGallery initialFilter="gallery-only" hideFilterBar />
       </div>
     </>

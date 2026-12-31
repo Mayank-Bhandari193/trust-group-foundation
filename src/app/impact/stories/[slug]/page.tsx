@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INITIATIVES, STORIES } from "@/data/foundation";
@@ -62,6 +63,16 @@ export default async function StoryDetailPage({ params }: PageProps<"/impact/sto
       />
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+        <div className="relative aspect-[16/8] overflow-hidden rounded border border-border-subtle bg-[#f2f2f2]">
+          <Image
+            src={story.image}
+            alt={story.seo.imageAlt || story.headline}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 80vw"
+          />
+        </div>
+
         <blockquote className="rounded border-l-4 border-[#00b965] bg-[#f8f5f0] p-6 text-lg italic text-[#282828]">
           &ldquo;{story.quote}&rdquo;
         </blockquote>

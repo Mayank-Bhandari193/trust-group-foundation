@@ -49,8 +49,8 @@ export default function OurStoryPage() {
           <div className="md:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded border border-border-subtle">
               <Image
-                src="/images/women-empowerment.jpg"
-                alt="Women Self-Help Group members collaborating during a livelihood session"
+                src="/images/about-2.jpg"
+                alt="Rural community and grassroots engagement across India"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 40vw"

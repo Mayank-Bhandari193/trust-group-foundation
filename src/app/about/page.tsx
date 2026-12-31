@@ -81,8 +81,8 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] overflow-hidden rounded border border-border-subtle">
               <Image
-                src="/images/hero-community.jpg"
-                alt="Trust Group Foundation educators collaborating with rural community members"
+                src="/images/about-3.jpg"
+                alt="Trust Group Foundation educators collaborating with students and community members"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
