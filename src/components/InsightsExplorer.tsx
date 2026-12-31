@@ -15,39 +15,31 @@ const TABS: { id: "all" | InsightItem["kind"]; label: string }[] = [
 
 export function InsightsExplorer() {
   const [activeTab, setActiveTab] = useState<"all" | InsightItem["kind"]>("all");
-  const [selected, setSelected] = useState<InsightItem | null>(null);
 
   const items = activeTab === "all" ? INSIGHTS : INSIGHTS.filter((i) => i.kind === activeTab);
   const lead = INSIGHTS[0];
 
   return (
-    <div className="space-y-12">
-      {/* Featured Editorial Lead Publication */}
-      <article className="grid gap-8 rounded-2xl border border-brand-primary/20 bg-brand-primary p-8 text-white lg:grid-cols-12 lg:items-center shadow-lg">
-        <div className="lg:col-span-8 space-y-3">
-          <span className="inline-block rounded-full bg-brand-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+    <div className="space-y-10">
+      {/* Featured Publication */}
+      <article className="grid gap-6 rounded-md bg-[#1b1b1b] p-7 text-white lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-8 space-y-2.5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#e3d8c4]">
             Featured Publication • {lead.date}
           </span>
           <h2 className="font-editorial text-2xl font-semibold sm:text-3xl">{lead.title}</h2>
-          <p className="text-sm leading-relaxed text-white/85">{lead.summary}</p>
-          <p className="text-xs text-white/70">
-            Authored by {lead.author} • {lead.readTimeOrFormat}
+          <p className="text-sm leading-relaxed text-[#cfccc5]">{lead.summary}</p>
+          <p className="text-xs text-[#9e9b93]">
+            {lead.author} • {lead.readTimeOrFormat}
           </p>
         </div>
-        <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+        <div className="lg:col-span-4 flex lg:justify-end">
           <Link
             href={`/insights/${lead.slug}`}
-            className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-primary hover:bg-surface-muted transition-colors"
+            className="rounded bg-[#856323] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#6d501b] transition-colors"
           >
             Read Full Report →
           </Link>
-          <button
-            type="button"
-            onClick={() => setSelected(lead)}
-            className="rounded-xl border border-white/30 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-          >
-            Quick Summary
-          </button>
         </div>
       </article>
 
@@ -60,10 +52,10 @@ export function InsightsExplorer() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded px-4 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? "bg-brand-primary text-white"
-                  : "border border-border-subtle bg-surface text-[#394649] hover:bg-surface-muted"
+                  ? "bg-[#856323] text-white"
+                  : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
               }`}
             >
               {tab.label}
@@ -72,89 +64,44 @@ export function InsightsExplorer() {
         })}
       </div>
 
-      {/* Editorial Grid */}
+      {/* Articles Grid */}
       <div className="grid gap-6 md:grid-cols-2">
         {items.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+            className="flex flex-col justify-between rounded-md border border-border-subtle bg-white p-6"
           >
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-surface-muted p-3 text-brand-accent">
-                <FileTextIcon className="h-6 w-6" />
+              <div className="rounded bg-[#f9f4ee] p-2.5 text-[#856323]">
+                <FileTextIcon className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#856323]">
                   <span>{item.kind}</span>
-                  <span className="text-[#526063]">• {item.date}</span>
+                  <span className="text-[#666666]">• {item.date}</span>
                 </div>
-                <h3 className="mt-1.5 font-editorial text-xl font-semibold text-brand-primary">
-                  <Link href={`/insights/${item.slug}`} className="hover:text-brand-accent transition-colors">
+                <h3 className="mt-1.5 font-editorial text-xl font-semibold text-[#090909]">
+                  <Link href={`/insights/${item.slug}`} className="hover:text-[#856323] transition-colors">
                     {item.title}
                   </Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#394649]">{item.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#444444]">{item.summary}</p>
               </div>
             </div>
             <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4 text-xs">
-              <span className="font-medium text-[#526063]">
+              <span className="text-[#666666]">
                 {item.author} • {item.readTimeOrFormat}
               </span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelected(item)}
-                  className="font-medium text-[#526063] hover:text-brand-primary"
-                >
-                  Preview
-                </button>
-                <Link
-                  href={`/insights/${item.slug}`}
-                  className="font-semibold text-brand-primary hover:text-brand-accent"
-                >
-                  Read Article →
-                </Link>
-              </div>
+              <Link
+                href={`/insights/${item.slug}`}
+                className="font-semibold text-[#856323] hover:underline"
+              >
+                Read Article →
+              </Link>
             </div>
           </article>
         ))}
       </div>
-
-      {selected && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="max-w-xl w-full rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
-              {selected.kind} • {selected.date} • {selected.readTimeOrFormat}
-            </div>
-            <h3 className="mt-2 font-editorial text-2xl font-semibold text-brand-primary">
-              {selected.title}
-            </h3>
-            <p className="mt-1 text-xs font-medium text-[#526063]">By {selected.author}</p>
-            <p className="mt-4 text-sm leading-relaxed text-[#394649]">{selected.summary}</p>
-            <div className="mt-4 rounded-xl bg-surface-muted p-4 text-xs leading-relaxed text-[#526063]">
-              CMS Document Slot: Full rich-text article body and downloadable PDF attachment populate directly from the Foundation CMS.
-            </div>
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white hover:bg-brand-secondary"
-              >
-                Close Reader
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -13,30 +13,29 @@ export const metadata = buildPageMetadata({
 export default function MediaPage() {
   return (
     <>
-      {/* PAGE 6 STYLE: Dark Newsroom & Multimedia Showcase Banner */}
-      <section className="bg-[#122023] text-white border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-[#1b1b1b] text-white border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-xs text-white/60 mb-4">
+              <div className="flex items-center gap-2 text-xs text-[#b8b5ae] mb-3">
                 <Link href="/" className="hover:text-white">
                   Home
                 </Link>
                 <span>/</span>
                 <span className="text-white">Press / Media</span>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-                Page 06 • Press &amp; Media Centre
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#e3d8c4]">
+                Press &amp; Media
               </p>
-              <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
-                Newsroom, Announcements &amp; Field Multimedia
+              <h1 className="mt-2 font-editorial text-3xl font-semibold sm:text-4xl">
+                Newsroom, Announcements &amp; Field Media
               </h1>
-              <p className="mt-4 text-base text-white/80">
-                Browse official press releases, external media features, partner announcements, still photo essays, documentaries, and podcasts.
+              <p className="mt-3 text-base text-[#cfccc5]">
+                Official press releases, external coverage, partner announcements, photo essays, documentaries, and podcasts.
               </p>
             </div>
             <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15">
+              <div className="relative aspect-[4/3] overflow-hidden rounded border border-white/15">
                 <Image
                   src="/images/rural-watershed.jpg"
                   alt="Rural watershed photo essay"
@@ -45,7 +44,7 @@ export default function MediaPage() {
                   sizes="25vw"
                 />
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15">
+              <div className="relative aspect-[4/3] overflow-hidden rounded border border-white/15">
                 <Image
                   src="/images/women-empowerment.jpg"
                   alt="Unnati Women Collective documentary still"
@@ -59,7 +58,7 @@ export default function MediaPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <MediaGallery />
       </div>
     </>

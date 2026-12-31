@@ -37,9 +37,9 @@ export function MediaGallery() {
   );
 
   return (
-    <div className="space-y-14">
-      {/* Interactive Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-border-subtle pb-5">
+    <div className="space-y-12">
+      {/* Filter Buttons */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-border-subtle pb-4">
         {FILTERS.map((f) => {
           const active = filter === f.id;
           return (
@@ -47,10 +47,10 @@ export function MediaGallery() {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? "bg-brand-primary text-white shadow-sm"
-                  : "bg-surface border border-border-subtle text-[#394649] hover:bg-surface-muted"
+                  ? "bg-[#856323] text-white"
+                  : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
               }`}
             >
               {f.label}
@@ -64,32 +64,32 @@ export function MediaGallery() {
         <section id="news" className="scroll-mt-28">
           <div id="media" className="scroll-mt-28" />
           <div id="announcements" className="scroll-mt-28" />
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">Newsroom</p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">Newsroom</p>
+          <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
             Latest News, Media Coverage &amp; Announcements
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {newsAndPress.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col justify-between rounded-md border border-border-subtle bg-white p-6"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
-                    <span className="text-brand-accent">{item.sourceOrFormat}</span>
-                    <span className="text-[#526063]">{item.date}</span>
+                    <span className="text-[#856323]">{item.sourceOrFormat}</span>
+                    <span className="text-[#666666]">{item.date}</span>
                   </div>
-                  <h3 className="mt-3 font-editorial text-xl font-semibold text-brand-primary">
+                  <h3 className="mt-3 font-editorial text-xl font-semibold text-[#090909]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#394649]">{item.summary}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#444444]">{item.summary}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveItem(item)}
-                  className="mt-5 text-left text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                  className="mt-5 text-left text-xs font-semibold text-[#856323] hover:underline"
                 >
-                  Read Full Dispatch →
+                  Read Full Release →
                 </button>
               </article>
             ))}
@@ -100,44 +100,41 @@ export function MediaGallery() {
       {/* Multimedia Gallery */}
       {galleryItems.length > 0 && (
         <section id="gallery" className="scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">Multimedia</p>
-          <h2 className="mt-1 font-editorial text-3xl font-semibold text-brand-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">Multimedia</p>
+          <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
             Gallery — Still Photos, Video &amp; Podcast
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {galleryItems.map((item) => {
               const imgSrc = GALLERY_IMAGE_MAP[item.id] || "/images/hero-community.jpg";
               return (
                 <article
                   key={item.id}
-                  className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  className="overflow-hidden rounded-md border border-border-subtle bg-white"
                 >
-                  <div className="relative aspect-video overflow-hidden bg-brand-primary/10">
+                  <div className="relative aspect-video bg-[#f2f2ec]">
                     <Image
                       src={imgSrc}
                       alt={item.title}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-brand-primary/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                      {item.kind}
-                    </span>
                   </div>
-                  <div className="p-6">
-                    <div className="text-xs font-semibold text-brand-accent">
+                  <div className="p-5">
+                    <div className="text-xs font-semibold text-[#856323]">
                       {item.date} • {item.sourceOrFormat}
                     </div>
-                    <h3 className="mt-1.5 font-editorial text-lg font-semibold text-brand-primary">
+                    <h3 className="mt-1.5 font-editorial text-lg font-semibold text-[#090909]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#526063]">{item.summary}</p>
+                    <p className="mt-2 text-sm text-[#555555]">{item.summary}</p>
                     <button
                       type="button"
                       onClick={() => setActiveItem(item)}
-                      className="mt-4 text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                      className="mt-4 text-xs font-semibold text-[#856323] hover:underline"
                     >
-                      Open {item.kind === "still" ? "Photo Essay" : item.kind === "video" ? "Video Brief" : "Podcast Notes"} →
+                      Open {item.kind === "still" ? "Photo Essay" : item.kind === "video" ? "Video Notes" : "Podcast Notes"} →
                     </button>
                   </div>
                 </article>
@@ -147,37 +144,37 @@ export function MediaGallery() {
         </section>
       )}
 
-      {/* Clean Preview Modal */}
+      {/* Preview Modal */}
       {activeItem && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           onClick={() => setActiveItem(null)}
         >
           <div
-            className="max-w-xl w-full rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-2xl"
+            className="max-w-xl w-full rounded-md border border-border-subtle bg-white p-6 sm:p-8 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-brand-accent">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#856323]">
               <span>{activeItem.sourceOrFormat}</span>
               <span>{activeItem.date}</span>
             </div>
-            <h3 className="mt-3 font-editorial text-2xl font-semibold text-brand-primary">
+            <h3 className="mt-3 font-editorial text-2xl font-semibold text-[#090909]">
               {activeItem.title}
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[#394649]">{activeItem.summary}</p>
-            <p className="mt-3 rounded-lg bg-surface-muted p-4 text-xs leading-relaxed text-[#526063]">
-              CMS Media Note: Once connected to Sanity/Strapi media assets, high-resolution photo sets, embedded video players, and downloadable press kits stream directly in this panel.
+            <p className="mt-4 text-sm leading-relaxed text-[#333333]">{activeItem.summary}</p>
+            <p className="mt-4 border-t border-border-subtle pt-3 text-xs text-[#666666]">
+              For high-resolution press kits or full media recordings, please contact {`contact@trustgroupfoundation.org`}.
             </p>
             <div className="mt-6 flex justify-end">
               <button
                 type="button"
                 onClick={() => setActiveItem(null)}
-                className="rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white hover:bg-brand-secondary"
+                className="rounded bg-[#1b1b1b] px-5 py-2 text-sm font-medium text-white hover:bg-[#856323]"
               >
-                Close Preview
+                Close
               </button>
             </div>
           </div>

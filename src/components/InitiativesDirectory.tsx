@@ -27,7 +27,7 @@ export function InitiativesDirectory() {
 
   return (
     <div className="space-y-8">
-      {/* Category Pills */}
+      {/* Category Filter */}
       <div className="flex flex-wrap items-center gap-2 border-b border-border-subtle pb-5">
         {CATEGORIES.map((cat) => {
           const active = selected === cat;
@@ -36,10 +36,10 @@ export function InitiativesDirectory() {
               key={cat}
               type="button"
               onClick={() => setSelected(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? "bg-brand-primary text-white shadow-sm"
-                  : "border border-border-subtle bg-surface text-[#394649] hover:bg-surface-muted"
+                  ? "bg-[#856323] text-white"
+                  : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
               }`}
             >
               {cat}
@@ -48,58 +48,55 @@ export function InitiativesDirectory() {
         })}
       </div>
 
-      {/* Alternating Showcase + Cards */}
+      {/* Initiative Cards */}
       <div className="grid gap-7 md:grid-cols-2">
-        {filtered.map((item) => {
-          const index = INITIATIVES.findIndex((i) => i.slug === item.slug) + 1;
-          return (
-            <article
-              key={item.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div>
-                <div className="relative aspect-[16/9] overflow-hidden bg-surface-muted">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-brand-primary/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                    Initiative 0{index} • {item.category}
-                  </span>
-                </div>
-                <div className="p-7 pb-4">
-                  <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#526063]">{item.summary}</p>
-                  <div className="mt-4 space-y-2 border-t border-border-subtle pt-4 text-xs text-[#394649]">
-                    <div>
-                      <span className="font-semibold text-brand-primary">Target Group:</span>{" "}
-                      {item.beneficiariesAndOutcomes.targetGroup}
-                    </div>
-                    <div>
-                      <span className="font-semibold text-brand-primary">Coverage:</span>{" "}
-                      {item.geographicalCoverage.join(" • ")}
-                    </div>
+        {filtered.map((item) => (
+          <article
+            key={item.slug}
+            className="flex flex-col justify-between overflow-hidden rounded-md border border-border-subtle bg-white"
+          >
+            <div>
+              <div className="relative aspect-[16/9] bg-[#f2f2ec]">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              <div className="p-6 pb-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  {item.category}
+                </p>
+                <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#090909]">
+                  {item.title}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#555555]">{item.summary}</p>
+                <div className="mt-4 space-y-1.5 border-t border-border-subtle pt-4 text-xs text-[#444444]">
+                  <div>
+                    <span className="font-semibold text-[#090909]">Target Group:</span>{" "}
+                    {item.beneficiariesAndOutcomes.targetGroup}
+                  </div>
+                  <div>
+                    <span className="font-semibold text-[#090909]">Coverage:</span>{" "}
+                    {item.geographicalCoverage.join(" • ")}
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="px-7 pb-7 pt-2">
-                <Link
-                  href={`/initiatives/${item.slug}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary transition-colors"
-                >
-                  <span>View Initiative Landing Page</span>
-                  <ArrowRightIcon />
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+            <div className="border-t border-border-subtle px-6 py-4">
+              <Link
+                href={`/initiatives/${item.slug}`}
+                className="inline-flex items-center gap-2 rounded bg-[#1b1b1b] px-4 py-2 text-sm font-medium text-white hover:bg-[#856323] transition-colors"
+              >
+                <span>Read Initiative Details</span>
+                <ArrowRightIcon />
+              </Link>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   );

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { TRUSTEES } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
-import { CheckCircleIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
   title: "About Us",
@@ -14,45 +13,44 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <>
-      {/* PAGE 1 STYLE: Warm Ivory Editorial Split Hero */}
-      <section className="border-b border-border-subtle bg-surface-muted/70">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="border-b border-border-subtle bg-[#f9f4ee]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs text-[#526063]">
-                <Link href="/" className="hover:text-brand-primary">
+              <div className="flex items-center gap-2 text-xs text-[#666666]">
+                <Link href="/" className="hover:text-[#856323]">
                   Home
                 </Link>
                 <span>/</span>
-                <span className="font-semibold text-brand-primary">About Us</span>
+                <span className="font-medium text-[#1b1b1b]">About Us</span>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-                Page 01 • Institutional Identity
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                About Trust Group Foundation
               </p>
-              <h1 className="font-editorial text-4xl font-semibold leading-tight text-brand-primary sm:text-5xl">
-                An Independent Voice for Grassroots Social Progress
+              <h1 className="font-editorial text-3xl font-semibold leading-tight text-[#090909] sm:text-4xl">
+                Working with Communities for Long-Term Social Progress
               </h1>
-              <p className="text-base leading-relaxed text-[#394649]">
-                Trust Group Foundation operates autonomously from commercial financial activities—dedicated solely to inclusive education, women&apos;s livelihoods, preventive healthcare, and transparent civic impact.
+              <p className="text-base leading-relaxed text-[#444444]">
+                Trust Group Foundation works independently across India on education, women&apos;s livelihoods, financial literacy, preventive healthcare, rural resilience, and cultural preservation.
               </p>
-              <div className="flex flex-wrap gap-6 pt-2 text-sm">
+              <div className="flex flex-wrap gap-6 pt-2 border-t border-border-subtle text-sm">
                 <div>
-                  <div className="font-editorial text-2xl font-semibold text-brand-primary">9 States</div>
-                  <div className="text-xs text-[#526063]">Active Operations</div>
+                  <div className="font-editorial text-2xl font-semibold text-[#856323]">9 States</div>
+                  <div className="text-xs text-[#555555]">Active Operations</div>
                 </div>
                 <div className="border-l border-border-subtle pl-6">
-                  <div className="font-editorial text-2xl font-semibold text-brand-primary">55+ Partners</div>
-                  <div className="text-xs text-[#526063]">Grassroots NGOs &amp; Schools</div>
+                  <div className="font-editorial text-2xl font-semibold text-[#856323]">55+ Partners</div>
+                  <div className="text-xs text-[#555555]">NGOs &amp; Schools</div>
                 </div>
                 <div className="border-l border-border-subtle pl-6">
-                  <div className="font-editorial text-2xl font-semibold text-brand-primary">7 Pillars</div>
-                  <div className="text-xs text-[#526063]">Dedicated Programmes</div>
+                  <div className="font-editorial text-2xl font-semibold text-[#856323]">7 Pillars</div>
+                  <div className="text-xs text-[#555555]">Core Initiatives</div>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border-subtle shadow-lg">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-border-subtle">
                 <Image
                   src="/images/hero-community.jpg"
                   alt="Trust Group Foundation field educators and community leaders collaborating"
@@ -66,70 +64,70 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-14">
         {/* Our Story */}
         <section id="story" className="grid gap-8 lg:grid-cols-12 items-start scroll-mt-28">
           <div className="lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">01 / Our Story</p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold text-brand-primary">
-              Origins &amp; Institutional Purpose
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">Our Story</p>
+            <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+              Background &amp; Purpose
             </h2>
           </div>
-          <div className="lg:col-span-8 space-y-4 text-base leading-relaxed text-[#394649]">
+          <div className="lg:col-span-8 space-y-4 text-base leading-relaxed text-[#333333]">
             <p>
-              Trust Group Foundation was established with a clear mandate: to create an independent, accountable civic institution focused solely on long-term community well-being. While supported through corporate social responsibility commitments, the Foundation operates autonomously from commercial operations.
+              Trust Group Foundation was set up as a dedicated social development trust focused on practical, measurable support for underserved households. While supported by CSR contributions, the Foundation runs separately from commercial operations.
             </p>
             <p>
-              Starting with community financial literacy camps and women&apos;s self-help collectives, our work has grown into seven integrated pillars spanning education, preventive healthcare, rural water security, and cultural preservation across 42 districts.
+              Starting with community financial literacy camps and women&apos;s self-help groups, our programmes now span seven areas across 42 districts in India.
             </p>
           </div>
         </section>
 
-        {/* Vision & Mission Contrasting Split */}
+        {/* Vision & Mission */}
         <section id="vision-mission" className="grid gap-6 md:grid-cols-2 scroll-mt-28">
-          <div className="rounded-2xl bg-brand-primary p-8 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">02 / Vision</p>
+          <div className="rounded-md bg-[#1b1b1b] p-8 text-white">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#e3d8c4]">Vision</p>
             <h2 className="mt-2 font-editorial text-2xl font-semibold">
-              Dignified, Informed &amp; Resilient Communities
+              Informed &amp; Self-Reliant Communities
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/85">
-              An equitable society where every household—especially women, youth, and rural families—possesses the knowledge, skills, health awareness, and local institutional support to thrive with dignity.
+            <p className="mt-3 text-sm leading-relaxed text-[#cfccc5]">
+              An equitable society where women, youth, and rural families have the education, financial awareness, healthcare access, and local support needed to build secure livelihoods.
             </p>
           </div>
-          <div className="rounded-2xl border border-border-subtle bg-surface p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">02 / Mission</p>
-            <h2 className="mt-2 font-editorial text-2xl font-semibold text-brand-primary">
-              Evidence-Led &amp; Community-Owned Action
+          <div className="rounded-md border border-border-subtle bg-[#f9f4ee] p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">Mission</p>
+            <h2 className="mt-2 font-editorial text-2xl font-semibold text-[#090909]">
+              Grassroots Partnerships &amp; Open Accountability
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#526063]">
-              To co-design scalable programmes with grassroots organisations, public schools, and local panchayats while upholding the highest standards of governance, financial disclosure, and measurable outcome tracking.
+            <p className="mt-3 text-sm leading-relaxed text-[#444444]">
+              To work alongside local NGOs, government schools, and gram panchayats to deliver sustainable community programmes backed by transparent governance and regular impact reviews.
             </p>
           </div>
         </section>
 
         {/* Leadership / Key Management */}
         <section id="leadership" className="scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-            03 / Leadership &amp; Key Management
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+            Leadership &amp; Key Management
           </p>
-          <h2 className="mt-2 font-editorial text-3xl font-semibold text-brand-primary">
-            Verified Credentials &amp; Stewardship
+          <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+            Board of Trustees
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
             {TRUSTEES.map((leader) => (
-              <article key={leader.name} className="rounded-2xl border border-border-subtle bg-surface p-6 flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-muted text-brand-primary font-editorial text-lg font-semibold">
+              <article key={leader.name} className="rounded-md border border-border-subtle bg-white p-6 flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-[#f9f4ee] border border-border-subtle text-[#856323] font-editorial text-lg font-semibold">
                   {leader.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
                     {leader.role}
                   </div>
-                  <h3 className="mt-1 font-editorial text-xl font-semibold text-brand-primary">
+                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[#090909]">
                     {leader.name}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-[#526063]">{leader.credentials}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#394649]">{leader.bio}</p>
+                  <p className="mt-1 text-xs font-medium text-[#666666]">{leader.credentials}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#333333]">{leader.bio}</p>
                 </div>
               </article>
             ))}
@@ -137,36 +135,29 @@ export default function AboutPage() {
         </section>
 
         {/* Our Approach */}
-        <section id="approach" className="rounded-2xl border border-border-subtle bg-surface p-8 sm:p-10 scroll-mt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">04 / Our Approach</p>
-          <h2 className="mt-2 font-editorial text-3xl font-semibold text-brand-primary">
-            3-Step Ground Execution Model
+        <section id="approach" className="rounded-md border border-border-subtle bg-[#f9f4ee] p-8 scroll-mt-28">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#856323]">Our Approach</p>
+          <h2 className="mt-1 font-editorial text-3xl font-semibold text-[#090909]">
+            How We Work on the Ground
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {[
               {
-                num: "Step 01",
-                title: "Participatory Needs Mapping",
-                text: "Every initiative begins with Gram Sabha, school, or SHG consultations so local priorities shape programme design.",
+                title: "1. Local Needs Assessment",
+                text: "Programmes begin with Gram Sabha, school, and SHG discussions so community priorities guide field activities.",
               },
               {
-                num: "Step 02",
-                title: "Grassroots Partner Network",
-                text: "We collaborate with vetted CSR-1 compliant NGOs and district institutions rather than creating parallel silos.",
+                title: "2. Grassroots Partner Network",
+                text: "We work with vetted local NGOs, teachers, and community health workers who know regional needs firsthand.",
               },
               {
-                num: "Step 03",
-                title: "Outcome Audits & Open Reporting",
-                text: "Baseline and endline metrics are tracked independently and published openly in our Annual Impact Reports.",
+                title: "3. Regular Outcome Reviews",
+                text: "Progress is tracked against clear baseline and endline indicators and shared in our annual reports.",
               },
             ].map((step) => (
-              <div key={step.title} className="rounded-xl border border-border-subtle bg-background p-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">{step.num}</span>
-                  <CheckCircleIcon className="h-5 w-5 text-brand-primary" />
-                </div>
-                <h3 className="mt-3 font-editorial text-lg font-semibold text-brand-primary">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#526063]">{step.text}</p>
+              <div key={step.title} className="rounded-md border border-border-subtle bg-white p-5">
+                <h3 className="font-editorial text-lg font-semibold text-[#090909]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#555555]">{step.text}</p>
               </div>
             ))}
           </div>

@@ -73,97 +73,97 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-muted/60 px-5 py-3 text-xs text-[#526063]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4 text-xs text-[#666666]">
           <span>
-            <strong className="text-brand-primary">Programme Lead:</strong> {initiative.seo.authorName}
+            <strong className="text-[#090909]">Programme Desk:</strong> {initiative.seo.authorName}
           </span>
           <span>
-            <strong className="text-brand-primary">Last Updated:</strong>{" "}
+            <strong className="text-[#090909]">Last Updated:</strong>{" "}
             <time dateTime={initiative.seo.updatedDate}>{initiative.seo.updatedDate}</time>
           </span>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8 space-y-10">
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                1. The Social Issue Being Addressed
+          <div className="lg:col-span-8 space-y-8">
+            <section className="rounded-md border border-border-subtle bg-white p-6">
+              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+                The Social Issue Addressed
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#394649]">{initiative.socialIssue}</p>
+              <p className="mt-3 text-base leading-relaxed text-[#333333]">{initiative.socialIssue}</p>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                2. Foundation&apos;s Objectives
+            <section className="rounded-md border border-border-subtle bg-white p-6">
+              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+                Programme Objectives
               </h2>
               <ul className="mt-4 space-y-3">
                 {initiative.objectives.map((obj) => (
-                  <li key={obj} className="flex items-start gap-3 text-sm leading-relaxed text-[#394649]">
-                    <CheckCircleIcon className="h-5 w-5 shrink-0 text-brand-accent mt-0.5" />
+                  <li key={obj} className="flex items-start gap-3 text-sm leading-relaxed text-[#333333]">
+                    <CheckCircleIcon className="h-5 w-5 shrink-0 text-[#856323] mt-0.5" />
                     <span>{obj}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                3. Programme Description &amp; Methodology
+            <section className="rounded-md border border-border-subtle bg-white p-6">
+              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+                Programme Description &amp; Methodology
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#394649]">
+              <p className="mt-3 text-sm leading-relaxed text-[#333333]">
                 {initiative.programmeMethodology}
               </p>
-              <ul className="mt-4 space-y-3 list-disc pl-5 text-sm leading-relaxed text-[#394649]">
+              <ul className="mt-4 space-y-2.5 list-disc pl-5 text-sm leading-relaxed text-[#333333]">
                 {initiative.programmeDetails.map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-              <h2 className="font-editorial text-2xl font-semibold text-brand-primary">
-                4. Target Beneficiaries &amp; Verified Impact Statistics
+            <section className="rounded-md border border-border-subtle bg-white p-6">
+              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+                Target Beneficiaries &amp; Measured Outcomes
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl bg-surface-muted p-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#526063]">
+                <div className="rounded border border-border-subtle bg-[#f9f4ee] p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
                     Primary Target Group
                   </div>
-                  <div className="mt-1 text-sm font-medium text-brand-primary">
+                  <div className="mt-1 text-sm font-medium text-[#090909]">
                     {initiative.beneficiariesAndOutcomes.targetGroup}
                   </div>
                 </div>
-                <div className="rounded-xl bg-surface-muted p-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#526063]">
+                <div className="rounded border border-border-subtle bg-[#f9f4ee] p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
                     Cumulative Reach
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-brand-accent">
+                  <div className="mt-1 text-sm font-semibold text-[#856323]">
                     {initiative.beneficiariesAndOutcomes.reach}
                   </div>
                 </div>
               </div>
-              <ul className="mt-5 space-y-2.5 text-sm text-[#394649]">
+              <ul className="mt-5 space-y-2 text-sm text-[#333333]">
                 {initiative.beneficiariesAndOutcomes.outcomes.map((outcome) => (
                   <li key={outcome} className="flex items-start gap-2.5">
-                    <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-700 mt-1" />
+                    <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#856323] mt-1" />
                     <span>{outcome}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-7 shadow-sm">
-              <h2 className="mb-4 font-editorial text-2xl font-semibold text-brand-primary">
-                Programme FAQs
+            <section className="space-y-4">
+              <h2 className="font-editorial text-2xl font-semibold text-[#090909]">
+                Frequently Asked Questions
               </h2>
               <FaqAccordion faqs={initiative.faqs} />
             </section>
           </div>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm">
-              <div className="relative aspect-[16/10] bg-surface-muted">
+            <div className="overflow-hidden rounded-md border border-border-subtle bg-white">
+              <div className="relative aspect-[16/10] bg-[#f2f2ec]">
                 <Image
                   src={initiative.image}
                   alt={initiative.seo.imageAlt || initiative.imageAlt}
@@ -173,50 +173,50 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
                 />
               </div>
               <div className="p-4">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
-                  Field Documentation
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+                  Field Photo
                 </div>
-                <p className="mt-1 text-xs text-[#526063]">{initiative.mediaCaption}</p>
+                <p className="mt-1 text-xs text-[#555555]">{initiative.mediaCaption}</p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
+            <div className="rounded-md border border-border-subtle bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#856323]">
                 <MapPinIcon className="h-4 w-4" />
                 <span>Geographical Coverage</span>
               </div>
-              <ul className="mt-4 space-y-2 text-sm text-[#394649]">
+              <ul className="mt-3 space-y-2 text-sm text-[#333333]">
                 {initiative.geographicalCoverage.map((geo) => (
-                  <li key={geo} className="rounded-lg bg-surface-muted px-3 py-2 font-medium text-brand-primary">
+                  <li key={geo} className="rounded bg-[#f9f4ee] px-3 py-2 font-medium text-[#090909]">
                     {geo}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
+            <div className="rounded-md border border-border-subtle bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#856323]">
                 <FileTextIcon className="h-4 w-4" />
                 <span>Related Reports &amp; Insights</span>
               </div>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-3">
                 {relatedInsights.length > 0
                   ? relatedInsights.map((ins) => (
-                      <li key={ins.slug} className="rounded-lg border border-border-subtle p-3 hover:border-brand-primary/40 transition-colors">
+                      <li key={ins.slug} className="rounded border border-border-subtle p-3 hover:border-[#856323] transition-colors">
                         <Link href={`/insights/${ins.slug}`} className="block">
-                          <div className="text-sm font-semibold text-brand-primary hover:text-brand-accent">
+                          <div className="text-sm font-semibold text-[#090909] hover:text-[#856323]">
                             {ins.title}
                           </div>
-                          <div className="mt-1 text-xs text-[#526063]">
+                          <div className="mt-1 text-xs text-[#666666]">
                             {ins.readTimeOrFormat} • {ins.date}
                           </div>
                         </Link>
                       </li>
                     ))
                   : initiative.relatedPublications.map((pub) => (
-                      <li key={pub.title} className="rounded-lg border border-border-subtle p-3">
-                        <div className="text-sm font-semibold text-brand-primary">{pub.title}</div>
-                        <div className="mt-1 text-xs text-[#526063]">
+                      <li key={pub.title} className="rounded border border-border-subtle p-3">
+                        <div className="text-sm font-semibold text-[#090909]">{pub.title}</div>
+                        <div className="mt-1 text-xs text-[#666666]">
                           {pub.type} • {pub.year}
                         </div>
                       </li>
@@ -225,21 +225,21 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
             </div>
 
             {relatedEvents.length > 0 && (
-              <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-accent">
+              <div className="rounded-md border border-border-subtle bg-white p-5">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#856323]">
                   <CalendarIcon className="h-4 w-4" />
                   <span>Related Events</span>
                 </div>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-3 space-y-3">
                   {relatedEvents.map((evt) => (
-                    <li key={evt.id} className="rounded-lg border border-border-subtle p-3">
-                      <div className="text-xs font-semibold text-brand-accent">
+                    <li key={evt.id} className="rounded border border-border-subtle p-3">
+                      <div className="text-xs font-semibold text-[#856323]">
                         {evt.date} • {evt.location}
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-brand-primary">{evt.title}</div>
+                      <div className="mt-1 text-sm font-semibold text-[#090909]">{evt.title}</div>
                       <Link
                         href="/events"
-                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-brand-accent"
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#856323] hover:underline"
                       >
                         <span>View Event Calendar</span>
                         <ArrowRightIcon className="h-3 w-3" />
@@ -250,14 +250,14 @@ export default async function InitiativeDetailPage({ params }: PageProps<"/initi
               </div>
             )}
 
-            <div className="rounded-2xl bg-brand-primary p-6 text-white shadow-md">
+            <div className="rounded-md bg-[#1b1b1b] p-6 text-white">
               <h3 className="font-editorial text-xl font-semibold">Partner on this Initiative</h3>
-              <p className="mt-2 text-sm text-white/80">
+              <p className="mt-2 text-sm text-[#cfccc5]">
                 Schools, gram panchayats, and registered NGOs can request programme collaboration.
               </p>
               <Link
                 href="/contact"
-                className="mt-4 inline-block rounded-lg bg-brand-accent px-4 py-2 text-sm font-semibold text-white hover:bg-[#b27423]"
+                className="mt-4 inline-block rounded bg-[#856323] px-4 py-2 text-sm font-medium text-white hover:bg-[#6d501b]"
               >
                 Submit Partnership Enquiry
               </Link>

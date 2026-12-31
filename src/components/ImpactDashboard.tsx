@@ -62,32 +62,32 @@ export function ImpactDashboard() {
   const progressPct = Math.round((active.beneficiaries / active.target) * 100);
 
   return (
-    <div className="space-y-8">
-      {/* Top 4 KPI Cards */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-6">
+      {/* 4 Key Metrics */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {IMPACT_METRICS.map((metric) => (
           <div
             key={metric.label}
-            className="group rounded-2xl border border-border-subtle bg-background p-6 transition-all hover:-translate-y-0.5 hover:border-brand-accent/50 hover:shadow-md"
+            className="rounded-md border border-border-subtle bg-white p-5"
           >
-            <div className="font-editorial text-3xl font-semibold text-brand-primary sm:text-4xl">
+            <div className="font-editorial text-3xl font-semibold text-[#090909]">
               {metric.value}
             </div>
-            <div className="mt-1.5 text-sm font-semibold text-brand-accent">{metric.label}</div>
-            <p className="mt-2 text-xs leading-relaxed text-[#526063]">{metric.context}</p>
+            <div className="mt-1 text-sm font-semibold text-[#856323]">{metric.label}</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">{metric.context}</p>
           </div>
         ))}
       </div>
 
-      {/* Interactive Pillar & State Reach Explorer */}
-      <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Programme & State Reach Summary */}
+      <div className="rounded-md border border-border-subtle bg-white p-6 sm:p-7">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-border-subtle pb-5">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
-              Interactive Impact Explorer
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#856323]">
+              Programme Footprint
             </span>
-            <h3 className="mt-1 font-editorial text-2xl font-semibold text-brand-primary">
-              Programme Reach &amp; Geographical Footprint
+            <h3 className="mt-1 font-editorial text-2xl font-semibold text-[#090909]">
+              Reach Across States &amp; Focus Areas
             </h3>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Impact programme filter">
@@ -100,10 +100,10 @@ export function ImpactDashboard() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedId(pillar.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     isSelected
-                      ? "bg-brand-primary text-white shadow-sm"
-                      : "bg-surface-muted text-[#394649] hover:bg-border-subtle"
+                      ? "bg-[#856323] text-white"
+                      : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
                   }`}
                 >
                   {pillar.label}
@@ -113,57 +113,55 @@ export function ImpactDashboard() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
-          {/* Selected Pillar Target Progress */}
-          <div className="lg:col-span-5 rounded-xl bg-brand-primary p-6 text-white flex flex-col justify-between">
+        <div className="mt-6 grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5 rounded-md bg-[#1b1b1b] p-6 text-white flex flex-col justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#e3d8c4]">
                 {active.states}
               </div>
-              <div className="mt-3 font-editorial text-4xl font-semibold">
+              <div className="mt-2 font-editorial text-4xl font-semibold">
                 {active.beneficiaries.toLocaleString("en-IN")}+
               </div>
-              <div className="mt-1 text-xs text-white/75">
-                Reached against FY target of {active.target.toLocaleString("en-IN")}
+              <div className="mt-1 text-xs text-[#cfccc5]">
+                Reached against annual target of {active.target.toLocaleString("en-IN")}
               </div>
 
               <div className="mt-5">
-                <div className="flex justify-between text-xs font-medium text-white/85 mb-1.5">
-                  <span>FY Target Achievement</span>
+                <div className="flex justify-between text-xs text-[#e5e2dc] mb-1.5">
+                  <span>Annual Progress</span>
                   <span>{progressPct}%</span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+                <div className="h-2 w-full overflow-hidden rounded bg-white/15">
                   <div
-                    className="h-full rounded-full bg-brand-accent transition-all duration-500"
+                    className="h-full bg-[#856323] transition-all duration-300"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
               </div>
             </div>
 
-            <p className="mt-6 border-t border-white/15 pt-4 text-sm leading-relaxed text-white/90">
+            <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#e5e2dc]">
               {active.highlight}
             </p>
           </div>
 
-          {/* State-wise Intensity Bars */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#526063]">
-              <span>Active Regional Coverage</span>
-              <span>42 Districts Total</span>
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#666666]">
+              <span>State-wise Presence</span>
+              <span>42 Districts</span>
             </div>
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {STATE_REACH.map((row) => (
                 <div key={row.state} className="space-y-1">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-brand-primary">{row.state}</span>
-                    <span className="text-xs font-semibold text-[#526063]">
+                    <span className="font-medium text-[#090909]">{row.state}</span>
+                    <span className="text-xs font-medium text-[#555555]">
                       {row.districts} Districts
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted">
+                  <div className="h-2 w-full overflow-hidden rounded bg-[#eae8dc]">
                     <div
-                      className="h-full rounded-full bg-brand-secondary transition-all duration-500"
+                      className="h-full bg-[#856323] transition-all duration-300"
                       style={{ width: `${row.share}%` }}
                     />
                   </div>

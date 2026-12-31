@@ -55,7 +55,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-sm">
+    <div className="rounded-md border border-border-subtle bg-white p-6 sm:p-8">
       <div className="flex flex-wrap gap-2 border-b border-border-subtle pb-4">
         <button
           type="button"
@@ -64,10 +64,10 @@ export function ContactForm() {
             setStatus("idle");
             setFeedback("");
           }}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+          className={`rounded px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "enquiry"
-              ? "bg-brand-primary text-white"
-              : "bg-surface-muted text-foreground hover:bg-border-subtle/70"
+              ? "bg-[#856323] text-white"
+              : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
           }`}
         >
           General Enquiries
@@ -79,10 +79,10 @@ export function ContactForm() {
             setStatus("idle");
             setFeedback("");
           }}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+          className={`rounded px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "career"
-              ? "bg-brand-primary text-white"
-              : "bg-surface-muted text-foreground hover:bg-border-subtle/70"
+              ? "bg-[#856323] text-white"
+              : "border border-border-subtle bg-[#f9f4ee] text-[#1b1b1b] hover:border-[#856323]"
           }`}
         >
           Career &amp; Volunteering
@@ -208,7 +208,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="rounded-lg bg-brand-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary disabled:opacity-60 transition-colors"
+            className="rounded bg-[#856323] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#6d501b] disabled:opacity-60 transition-colors"
           >
             {status === "submitting"
               ? "Submitting..."
